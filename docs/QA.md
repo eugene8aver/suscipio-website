@@ -16,7 +16,7 @@ Opened in clean browsers on a GitHub server, with no login and no earlier visit.
 
 The preview contacted no address other than `eugene8aver.github.io`. These times are Playground's start-up, which ordinary hosting does not have. They depend on the visitor's connection.
 
-It was also opened from a Mac on a home connection with every local server stopped: the homepage appeared after 11 seconds and 14.3 MB of downloads. The form was submitted there at phone size.
+It was also opened from the development Mac with every local server stopped: the homepage appeared after 11 seconds and 14.3 MB of downloads. The form was submitted there at phone size.
 
 ## Checks
 
@@ -51,7 +51,7 @@ Measured on the website itself, without Playground's start-up. Middle value of t
 | Cumulative Layout Shift | 0.1 or less | 0 | 0 |
 | Downloaded before scrolling | | 470 KB | 450 KB |
 
-The phone profile uses a processor slowed four times, a 1.6 Mbit/s connection and 150 ms latency. These are laboratory figures from a GitHub server. WordPress ran inside Playground, which took about 0.6 seconds to answer, so real hosting will give different numbers. Other runs the same day put the phone's Largest Contentful Paint between 2.08 and 2.42 seconds, which is close to the target. Interaction to Next Paint comes from scripted clicks and typing. Lighthouse was not run, so there is no Lighthouse score.
+The phone profile uses a processor slowed four times, a 1.6 Mbit/s connection and 150 ms latency. These are laboratory figures from a GitHub server. WordPress ran inside Playground, which took about 0.6 seconds to answer, so real hosting will give different numbers. Other runs put the phone's Largest Contentful Paint between 2.08 and 2.42 seconds, which is close to the target. Interaction to Next Paint comes from scripted clicks and typing. Lighthouse was not run, so there is no Lighthouse score.
 
 ## Copy
 
