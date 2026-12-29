@@ -20,10 +20,16 @@ test.beforeAll( async ( { shared } ) => {
 	await shared.page.addInitScript( () => {
 		const real = window.fetch;
 		window.fetch = ( input, ...rest ) => String( input?.url || input ).endsWith( '.mp4' ) && localStorage.getItem( 'no-films' ) ? Promise.reject( new TypeError( 'Test: film blocked' ) ) : real( input, ...rest );
+		const open = HTMLMediaElement.prototype.load;
+		let stalled = false;
+		HTMLMediaElement.prototype.load = function () {
+			if ( localStorage.getItem( 'stall-once' ) && ! stalled ) { stalled = true; this.removeAttribute( 'src' ); }
+			return open.call( this );
+		};
 	} );
 } );
 test.afterEach( async ( { site, page } ) => {
-	await site.evaluate( () => localStorage.removeItem( 'no-films' ) );
+	await site.evaluate( () => { localStorage.removeItem( 'no-films' ); localStorage.removeItem( 'stall-once' ); } );
 	await page.emulateMedia( { reducedMotion: 'reduce' } );
 } );
 
@@ -96,6 +102,16 @@ test( 'without the films, the stills still tell the story and everything works',
 	await expect.poll( drawing ).toBeGreaterThan( 0.95 );
 	expect( await site.evaluate( () => fetch( document.querySelector( '.film--consultation video' ).poster ).then( ( r ) => r.status ) ) ).toBe( 200 );
 	await expect( site.locator( '.film__toggle' ) ).toHaveCount( 0 );
+} );
+
+test( 'a film that stalls while opening gets a second try', async ( { site, page, home } ) => {
+	await site.evaluate( () => localStorage.setItem( 'stall-once', '1' ) );
+	await start( site, page, home );
+	await page.waitForTimeout( 2500 );
+	await expect( site.locator( live ), 'the first try stalls' ).toHaveCount( 0 );
+	await site.waitForSelector( live, { timeout: 15_000 } );
+	await travel( site, 0.5 );
+	await expect.poll( () => time( site ) ).toBeGreaterThan( 3 );
 } );
 
 test( 'reduced motion: no film is fetched, and both pictures are shown', async ( { site, page, home } ) => {

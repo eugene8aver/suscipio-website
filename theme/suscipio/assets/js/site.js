@@ -52,13 +52,16 @@
 		}
 		video.muted = true;
 		video.preload = 'auto';
-		video.src = URL.createObjectURL( new Blob( [ await response.arrayBuffer() ], { type: 'video/mp4' } ) );
-		video.load();
-		await new Promise( ( resolve, reject ) => {
+		const film = URL.createObjectURL( new Blob( [ await response.arrayBuffer() ], { type: 'video/mp4' } ) );
+		const attempt = ( patience ) => new Promise( ( resolve, reject ) => {
 			video.addEventListener( 'loadeddata', resolve, { once: true } );
 			video.addEventListener( 'error', () => reject( new Error( 'Film: cannot be played.' ) ), { once: true } );
-			setTimeout( () => reject( new Error( 'Film: took too long.' ) ), 20000 );
+			setTimeout( () => reject( new Error( 'Film: took too long.' ) ), patience );
+			video.src = film;
+			video.load();
 		} );
+		/* A browser occasionally stalls while opening a film. The file is already here, so a second try costs nothing. */
+		await attempt( 5000 ).catch( () => attempt( 15000 ) );
 	};
 	const quietly = ( promise ) => promise.catch( () => {} ); // The stills already on the page stay in place.
 
