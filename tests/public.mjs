@@ -15,9 +15,12 @@ for ( const name of ( process.env.BROWSERS || 'chromium,firefox,webkit' ).split(
 	const problems = [];
 	let phase = 'first visit';
 	const hosts = new Set();
+	const failedRequests = [];
 	page.on( 'pageerror', ( e ) => problems.push( `${ phase }: ${ e.message.slice( 0, 200 ) }` ) );
 	page.on( 'console', ( m ) => m.type() === 'error' && problems.push( `${ phase }: ${ m.text().slice( 0, 200 ) }` ) );
 	page.on( 'request', ( r ) => /^https?:/.test( r.url() ) && hosts.add( new URL( r.url() ).host ) );
+	page.on( 'requestfailed', ( r ) => failedRequests.push( `${ phase }: ${ r.resourceType() } ${ r.url().slice( 0, 160 ) } ${ r.failure()?.errorText }` ) );
+	page.on( 'response', ( r ) => r.status() >= 400 && failedRequests.push( `${ phase }: ${ r.status() } ${ r.url().slice( 0, 160 ) }` ) );
 	const result = { browser: name, version: browser.version() };
 	try {
 		const started = Date.now();
@@ -43,9 +46,17 @@ for ( const name of ( process.env.BROWSERS || 'chromium,firefox,webkit' ).split(
 		await page.waitForFunction( () => performance.getEntriesByName( 'preview-ready' ).length, null, { timeout: 120_000 } );
 		result.repeatVisitSeconds = +( ( Date.now() - again ) / 1000 ).toFixed( 1 );
 		result.adminBar = await ( await findSite( page, 20_000 ) ).locator( '#wpadminbar' ).count();
-		// Firefox reports requests that a reload cancels inside Playground's service worker.
-		const unexpected = problems.filter( ( p ) => ! ( p.startsWith( 'reload: ' ) && p.includes( '/sw.js' ) ) );
-		result.ok = result.service === 'controllership' && /Stress to Strategy/.test( result.heading ) && ! result.adminBar && ! unexpected.length;
+		const pageNow = await findSite( page, 20_000 );
+		result.brokenImages = await pageNow.evaluate( async () => {
+			const images = [ ...document.images ];
+			images.forEach( ( image ) => { image.loading = 'eager'; } );
+			await Promise.all( images.map( ( image ) => image.decode().catch( () => {} ) ) );
+			return images.filter( ( image ) => ! image.naturalWidth ).map( ( image ) => image.currentSrc || image.src );
+		} );
+		/* Playground's service worker makes Firefox log one message, with no address, each
+		   time the inner frame opens. Accept only that message, and only if everything loaded. */
+		const unexpected = problems.filter( ( p ) => ! ( name === 'firefox' && p.includes( 'Failed to load ‘’' ) && p.includes( '/sw.js' ) ) );
+		result.ok = result.service === 'controllership' && /Stress to Strategy/.test( result.heading ) && ! result.adminBar && ! result.brokenImages.length && ! unexpected.length;
 	} catch ( error ) {
 		result.ok = false;
 		result.error = error.message.slice( 0, 400 );
@@ -53,6 +64,7 @@ for ( const name of ( process.env.BROWSERS || 'chromium,firefox,webkit' ).split(
 	}
 	result.hosts = [ ...hosts ];
 	result.problems = problems;
+	result.failedRequests = failedRequests;
 	results.push( result );
 	console.log( JSON.stringify( result ) );
 	await browser.close();

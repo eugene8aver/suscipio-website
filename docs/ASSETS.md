@@ -18,7 +18,7 @@ All from Unsplash, under the [Unsplash License](https://unsplash.com/license): f
 | `potter-at-wheel` | Built for local businesses | [4ivn2b_pDFY](https://unsplash.com/photos/4ivn2b_pDFY) | [@silverkblack](https://unsplash.com/@silverkblack) |
 | `studio-owner-on-phone` | Built for local businesses | [kk4J92iaSBk](https://unsplash.com/photos/kk4J92iaSBk) | [@silverkblack](https://unsplash.com/@silverkblack) |
 
-The free licence was read on the individual Unsplash page of four of these photographs. `cheesemakers-copper-vat` was found with Unsplash's free-licence filter, but its own page could not be opened to double-check. Look at it before launch: it should say "Free to use under the Unsplash License".
+The licence was read on the individual Unsplash pages of four of these photographs. For `cheesemakers-copper-vat` it was read from the page's search listing ("Free Photo on Unsplash", Unsplash License, same photographer), because the page itself could not be opened at the time.
 
 `suscipio-social-1200.jpg` combines the logo, the website's fonts and the hero photograph.
 

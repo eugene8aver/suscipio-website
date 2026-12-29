@@ -9,7 +9,6 @@ The preview is complete, but these items need a decision or information from Sus
 - [ ] **Contact details.** No telephone number, email address or postal address was supplied, so none is shown.
 - [ ] **"Never shared or sold."** The form and privacy page repeat this promise from the client's document. Hosting and email companies will process requests, and the privacy draft says so.
 - [ ] **Photographs.** All five are stock photographs of people unconnected with Suscipio. Real photographs would be stronger. The website does not describe anyone shown as staff or clients.
-- [ ] **One photo licence.** Open [the cheesemakers photograph](https://unsplash.com/photos/HgbKnsaAu_0) and check that it says "Free to use under the Unsplash License". The other four were checked this way. If it does not, replace the photograph in Pages → Home.
 
 ## Privacy policy
 
