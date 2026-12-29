@@ -83,6 +83,11 @@ jobs:
       - name: First visit in Chromium, Firefox and WebKit
         run: node tests/public.mjs
       - run: npm test
+        if: always()
+      - name: Backup preview on WordPress.org
+        if: always()
+        continue-on-error: true # Outside our control.
+        run: node tests/backup.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: qa-public, path: qa-output, if-no-files-found: ignore, retention-days: 14 }

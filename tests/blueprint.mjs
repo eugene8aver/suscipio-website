@@ -22,7 +22,7 @@ for ( const [ name, info ] of Object.entries( build.packages ) ) {
 	report( createHash( 'sha256' ).update( read( info.file ) ).digest( 'hex' ) === info.sha256 && JSON.stringify( blueprint ).includes( info.file ), `${ name } matches its checksum and is used by the Blueprint` );
 	const names = execFileSync( 'unzip', [ '-Z1', path.join( dist, info.file ) ], { encoding: 'utf8' } );
 	report( ! /\.pdf|\.env|\.DS_Store|node_modules|\.git\//i.test( names ), `${ name } contains no private or stray files` );
-	const text = execFileSync( 'unzip', [ '-p', path.join( dist, info.file ), '*.php', '*.html', '*.json', '*.js', '*.css', '*.txt' ].filter( ( a ) => a ), { encoding: 'latin1', maxBuffer: 5e7 } );
+	const text = execFileSync( 'unzip', [ '-p', path.join( dist, info.file ) ], { encoding: 'latin1', maxBuffer: 5e7 } );
 	report( ! /gmail\.com|\/Users\/|ghp_|gho_|BEGIN [A-Z ]*PRIVATE KEY/.test( text ), `${ name } contains no addresses, local paths or keys` );
 }
 process.exit( failed ? 1 : 0 );
