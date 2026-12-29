@@ -30,6 +30,7 @@ test( 'failure: explains, offers another try and the backup', async ( { page } )
 	const backup = new URL( await page.getByRole( 'link', { name: 'Open the backup preview' } ).getAttribute( 'href' ) );
 	expect( backup.host ).toBe( 'playground.wordpress.net' );
 	expect( backup.searchParams.get( 'blueprint-url' ) ).toBe( new URL( 'blueprint.json', SITE_URL ).href );
+	expect( backup.searchParams.get( 'login' ), 'opens as a visitor, not an administrator' ).toBe( 'no' );
 	expect( await violations( page ) ).toEqual( [] );
 } );
 

@@ -18,4 +18,7 @@ const site = await findSite( page, 120_000 );
 console.log( `backup opened in ${ ( ( Date.now() - started ) / 1000 ).toFixed( 1 ) } s:`, await site.locator( 'h1' ).textContent() );
 await page.waitForTimeout( 1500 );
 await page.screenshot( { path: path.join( out, 'backup.png' ) } );
+const adminBar = await site.locator( '#wpadminbar' ).count();
+console.log( adminBar ? 'FAILED: opened signed in as an administrator' : 'opened as a visitor' );
 await browser.close();
+process.exit( adminBar ? 1 : 0 );

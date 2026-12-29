@@ -7,6 +7,7 @@ const blueprintUrl = new URL( 'blueprint.json', import.meta.url ).href;
 
 $( 'alternative' ).href = 'https://playground.wordpress.net/?' + new URLSearchParams( {
 	'blueprint-url': blueprintUrl,
+	login: 'no', // Otherwise WordPress.org signs the visitor in as an administrator.
 	mode: 'seamless',
 	storage: 'temp',
 	'page-title': 'Suscipio Consulting Inc.',

@@ -13,9 +13,10 @@ for ( const name of ( process.env.BROWSERS || 'chromium,firefox,webkit' ).split(
 	const context = await browser.newContext( { viewport: { width: 1440, height: 900 } } );
 	const page = await context.newPage();
 	const problems = [];
+	let phase = 'first visit';
 	const hosts = new Set();
-	page.on( 'pageerror', ( e ) => problems.push( e.message.slice( 0, 200 ) ) );
-	page.on( 'console', ( m ) => m.type() === 'error' && problems.push( m.text().slice( 0, 200 ) ) );
+	page.on( 'pageerror', ( e ) => problems.push( `${ phase }: ${ e.message.slice( 0, 200 ) }` ) );
+	page.on( 'console', ( m ) => m.type() === 'error' && problems.push( `${ phase }: ${ m.text().slice( 0, 200 ) }` ) );
 	page.on( 'request', ( r ) => /^https?:/.test( r.url() ) && hosts.add( new URL( r.url() ).host ) );
 	const result = { browser: name, version: browser.version() };
 	try {
@@ -37,10 +38,14 @@ for ( const name of ( process.env.BROWSERS || 'chromium,firefox,webkit' ).split(
 		await site.locator( '.cf-success' ).waitFor( { timeout: 20_000 } );
 		result.submission = await site.locator( '.cf-success__title' ).textContent();
 		const again = Date.now();
+		phase = 'reload';
 		await page.reload( { waitUntil: 'load' } );
 		await page.waitForFunction( () => performance.getEntriesByName( 'preview-ready' ).length, null, { timeout: 120_000 } );
 		result.repeatVisitSeconds = +( ( Date.now() - again ) / 1000 ).toFixed( 1 );
-		result.ok = result.service === 'controllership' && /Stress to Strategy/.test( result.heading );
+		result.adminBar = await ( await findSite( page, 20_000 ) ).locator( '#wpadminbar' ).count();
+		// Firefox reports requests that a reload cancels inside Playground's service worker.
+		const unexpected = problems.filter( ( p ) => ! ( p.startsWith( 'reload: ' ) && p.includes( '/sw.js' ) ) );
+		result.ok = result.service === 'controllership' && /Stress to Strategy/.test( result.heading ) && ! result.adminBar && ! unexpected.length;
 	} catch ( error ) {
 		result.ok = false;
 		result.error = error.message.slice( 0, 400 );
