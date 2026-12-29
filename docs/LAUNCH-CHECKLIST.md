@@ -8,6 +8,7 @@ The preview is complete, but these items need a decision or information from Sus
 - [ ] **Service area.** The client's document has a placeholder for the city or region. The website says "Proudly serving local businesses" until it is known.
 - [ ] **Contact details.** No telephone number, email address or postal address was supplied, so none is shown.
 - [ ] **"Never shared or sold."** The form and privacy page repeat this promise from the client's document. Hosting and email companies will process requests, and the privacy draft says so.
+- [ ] **New wording.** Two short texts beside the photographs, "What Does It Really Cost to Make?" and "Money Out Before Money In", are not in the client's document. They describe services that are: finding hidden costs and planning cash. Approve or edit them.
 - [ ] **Films.** Confirm that Suscipio holds the right to use both films on a public business website. The website does not describe the people in them as staff or clients.
 - [ ] **Film quality.** Both supplied files are 854 × 480 pixels. Supply 1920 × 1080 versions if they exist.
 - [ ] **Photographs.** All three are stock photographs of people unconnected with Suscipio. Real photographs would be stronger. The website does not describe anyone shown as staff or clients.

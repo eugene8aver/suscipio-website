@@ -33,6 +33,28 @@ test( 'header button opens the form with general consultation selected', async (
 	await expect( site.locator( '#sc_service' ) ).toHaveValue( 'not-sure' );
 } );
 
+test( 'header button shows the whole consultation section on common desktop windows', async ( { site, page, home } ) => {
+	for ( const [ width, height ] of [ [ 1280, 720 ], [ 1366, 650 ], [ 1440, 780 ], [ 1440, 900 ], [ 1920, 950 ] ] ) {
+		await page.setViewportSize( { width, height } );
+		await site.goto( home );
+		await site.locator( '.site-header' ).getByRole( 'link', { name: 'Get a Free Consultation' } ).click();
+		const gap = () => site.evaluate( () => Math.abs( document.querySelector( '.consultation' ).getBoundingClientRect().top - document.querySelector( '.site-header' ).getBoundingClientRect().bottom ) );
+		await expect.poll( gap, { message: `${ width }x${ height }: starts right under the header` } ).toBeLessThanOrEqual( 2 );
+		const seen = await site.evaluate( () => {
+			const box = ( selector ) => document.querySelector( selector ).getBoundingClientRect();
+			return {
+				spare: innerHeight - box( '.consultation' ).bottom,
+				lowest: innerHeight - Math.max( ...[ '.cf-submit', '.cf-privacy', '.cf-demo', '.steps' ].map( ( s ) => box( s ).bottom ) ),
+				shortestField: Math.min( ...[ ...document.querySelectorAll( '.cf-field :is(input, select, textarea), .cf-submit' ) ].map( ( e ) => e.offsetHeight ) ),
+			};
+		} );
+		expect( seen.spare, `${ width }x${ height }: the section ends inside the window` ).toBeGreaterThanOrEqual( -1 );
+		expect( seen.lowest, `${ width }x${ height }: nothing is cut off` ).toBeGreaterThan( 0 );
+		expect( seen.shortestField, `${ width }x${ height }: comfortable targets` ).toBeGreaterThanOrEqual( 44 );
+	}
+	await page.setViewportSize( { width: 1440, height: 900 } );
+} );
+
 for ( const [ label, target ] of [ [ 'Schedule a Call', '#consultation' ], [ 'View Our Services', '#services' ], [ 'Talk to Us', '#consultation' ], [ 'See how we can help', '#services|#consultation' ] ] ) {
 	test( `call to action: ${ label }`, async ( { site } ) => {
 		const link = site.locator( '.site-main' ).getByRole( 'link', { name: label, exact: true } );

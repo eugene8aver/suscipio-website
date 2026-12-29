@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const SUSCIPIO_THEME_VERSION = '2.0.0';
+const SUSCIPIO_THEME_VERSION = '2.1.0';
 
 add_action( 'after_setup_theme', 'suscipio_theme_setup' );
 /**
