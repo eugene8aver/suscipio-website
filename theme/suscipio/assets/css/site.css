@@ -31,7 +31,7 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 h1, h2, h3 { text-wrap: balance; }
 p, li { text-wrap: pretty; }
 .nowrap { white-space: nowrap; }
-.site-main, .site-footer, .wp-block-post-content, .home .wp-block-post-content > * { margin-block: 0; }
+.site-main, .site-footer, .wp-block-post-content, :where(.home) .wp-block-post-content > * { margin-block: 0; }
 .site-main img, .site-main video { display: block; }
 
 :where(a, button, input, select, textarea, [tabindex]):focus-visible { outline: 3px solid var(--emerald); outline-offset: 4px; border-radius: 3px; }

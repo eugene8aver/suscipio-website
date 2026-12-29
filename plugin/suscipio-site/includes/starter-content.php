@@ -58,10 +58,15 @@ function install() {
 /**
  * Get a registered pattern's block markup.
  *
+ * Setup can run outside a web request, where WordPress writes theme addresses with http.
+ * They are stored with the website's own scheme instead, or browsers would block them.
+ *
  * @param string $slug Pattern slug.
  */
 function pattern_content( string $slug ): string {
-	return trim( \WP_Block_Patterns_Registry::get_instance()->get_registered( $slug )['content'] ?? '' );
+	$content = trim( \WP_Block_Patterns_Registry::get_instance()->get_registered( $slug )['content'] ?? '' );
+	$theme   = get_theme_file_uri();
+	return str_replace( $theme, set_url_scheme( $theme, wp_parse_url( home_url(), PHP_URL_SCHEME ) ), $content );
 }
 
 /**

@@ -134,9 +134,11 @@ function suscipio_image_block( string $html, array $block ): string {
 		return $html;
 	}
 
-	// Stills: one file for phones, one for larger screens.
-	$source = (string) $tags->get_attribute( 'src' );
-	if ( str_contains( $source, '/assets/film/' ) ) {
+	// Stills: one file for phones, one for larger screens. The address is built afresh, so it
+	// stays right after the website moves to another domain or to HTTPS.
+	if ( preg_match( '#/assets/film/([a-z-]+\.webp)$#', (string) $tags->get_attribute( 'src' ), $still ) ) {
+		$source = get_theme_file_uri( "assets/film/{$still[1]}" );
+		$tags->set_attribute( 'src', $source );
 		$tags->set_attribute( 'srcset', str_replace( '.webp', '-small.webp', $source ) . ' 960w, ' . $source . ' 1600w' );
 		$tags->set_attribute( 'sizes', in_array( 'film--consultation', $classes, true ) ? '(min-width: 900px) 64vw, 100vw' : 'max(100vw, 120vh)' );
 		$tags->set_attribute( 'width', '1600' );

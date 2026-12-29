@@ -44,10 +44,22 @@ test( 'scrolling moves the opening film forward and back, within about one scree
 	const length = await site.evaluate( () => document.querySelector( '.film--growth video' ).duration );
 	for ( const part of [ 0.25, 0.5, 0.75, 1, 0.6, 0.3, 0 ] ) {
 		const screens = await travel( site, part );
-		expect( screens ).toBeLessThan( 1.5 );
+		expect( screens ).toBeLessThan( 1.1 );
 		await expect.poll( async () => Math.abs( await time( site ) - part ** 1.2 * ( length - 0.06 ) ), { message: `film position at ${ part }` } ).toBeLessThan( 0.12 );
 	}
 	await expect( site.locator( live ), 'kept up all the way' ).toHaveCount( 1 );
+} );
+
+test( 'the white steps rise over the film, each higher than the one before', async ( { site, page, home } ) => {
+	await start( site, page, home );
+	await travel( site, 1 );
+	await site.evaluate( () => scrollBy( { top: innerHeight * 0.55, behavior: 'instant' } ) );
+	await page.waitForTimeout( 400 );
+	const [ film, ...tops ] = await site.evaluate( () => [ document.querySelector( '.hero__film' ), ...document.querySelectorAll( '.advantage' ) ].map( ( e, i ) => e.getBoundingClientRect()[ i ? 'top' : 'bottom' ] ) );
+	expect( tops ).toHaveLength( 3 );
+	expect( tops[ 0 ] ).toBeLessThan( film - 100 );
+	expect( tops[ 1 ] ).toBeLessThan( tops[ 0 ] - 20 );
+	expect( tops[ 2 ] ).toBeLessThan( tops[ 1 ] - 20 );
 } );
 
 test( 'the headline leaves before the drawing arrives, and comes back', async ( { site, page, home } ) => {

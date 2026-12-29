@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [website, live-mode, editor]
+        suite: [films-and-form, pages, speed, live-mode, editor]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -41,12 +41,16 @@ jobs:
         if: matrix.suite == 'editor'
         run: npm run test:editor
       - name: Website
-        if: matrix.suite == 'website'
+        if: contains(fromJSON('["films-and-form", "pages", "speed"]'), matrix.suite)
+        env: { SUITE: "${{ matrix.suite }}" }
         run: |
           mkdir -p qa-output && (npm start > qa-output/server.log 2>&1 &)
           for i in $(seq 90); do curl -s -m 10 http://127.0.0.1:9400/ | grep -q cf-submit && break; sleep 1; done
-          npm test
-          npm run test:performance
+          case "$SUITE" in
+            films-and-form) npm test -- films.spec form.spec ;;
+            pages) npm test -- navigation.spec mobile.spec quality.spec no-script.spec launcher.spec ;;
+            speed) npm run test:performance ;; # Alone, so nothing else affects the timing.
+          esac
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "qa-${{ matrix.suite }}", path: qa-output, if-no-files-found: ignore, retention-days: 14 }

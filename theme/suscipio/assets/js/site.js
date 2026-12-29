@@ -51,6 +51,7 @@
 			throw new Error( `Film: ${ response.status }` );
 		}
 		video.muted = true;
+		video.preload = 'auto';
 		video.src = URL.createObjectURL( new Blob( [ await response.arrayBuffer() ], { type: 'video/mp4' } ) );
 		video.load();
 		await new Promise( ( resolve, reject ) => {

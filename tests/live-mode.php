@@ -63,6 +63,12 @@ $check( 'settings refuse to go live without a valid address', 'demo' === $admin[
 
 $check( 'the well-known Playground password does not open the administrator account', is_wp_error( wp_authenticate( 'admin', 'password' ) ) );
 
+$secure = static fn( $url ) => set_url_scheme( $url, 'https' );
+add_filter( 'home_url', $secure );
+$hero = Suscipio\Site\StarterContent\pattern_content( 'suscipio/hero' );
+remove_filter( 'home_url', $secure );
+$check( 'on an HTTPS website, setup stores HTTPS addresses for pictures', str_contains( $hero, 'src="https://' ) && ! str_contains( $hero, 'src="http://' ), substr( $hero, 0, 900 ) );
+
 $again = Suscipio\Site\StarterContent\install();
 $check( 'running setup twice adds nothing and keeps the same pages', $before === $rows() && (int) get_option( 'page_on_front' ) === $again['home'], $again );
 
