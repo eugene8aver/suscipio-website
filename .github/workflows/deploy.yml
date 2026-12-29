@@ -26,8 +26,11 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm }
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/ms-playwright, key: "browsers-chromium-${{ hashFiles('package-lock.json') }}" }
+      - name: Install test browsers
         if: matrix.suite != 'live-mode'
+        run: for try in 1 2 3; do timeout 150 npx playwright install --with-deps chromium && break; done # Downloads sometimes stall.
       - name: Validate the Blueprint, block patterns and zips
         if: matrix.suite == 'live-mode'
         run: npm run build && node tests/blueprint.mjs
@@ -76,7 +79,10 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm }
       - run: npm ci
-      - run: npx playwright install --with-deps chromium firefox webkit
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/ms-playwright, key: "browsers-all-${{ hashFiles('package-lock.json') }}" }
+      - name: Install test browsers
+        run: for try in 1 2 3; do timeout 150 npx playwright install --with-deps chromium firefox webkit && break; done # Downloads sometimes stall.
       - name: Wait until this build is live
         run: |
           for i in $(seq 40); do curl -s -m 10 "${SITE_URL}build.json?$i" | grep -q "$GITHUB_SHA" && exit 0; sleep 5; done; exit 1

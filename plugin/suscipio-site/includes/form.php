@@ -291,10 +291,10 @@ function render( array $attributes ): string {
 	$html .= '<div class="cf-live" role="alert" tabindex="-1">' . $status . '</div>';
 
 	$fields  = field( 'sc_name', __( 'Your Name', 'suscipio-site' ), '<input type="text" %s value="' . $v( 'sc_name' ) . '" placeholder="Jane Smith" autocomplete="name" maxlength="100">', $errors );
-	$fields .= field( 'sc_business', __( 'Business Name', 'suscipio-site' ), '<input type="text" %s value="' . $v( 'sc_business' ) . '" placeholder="Smith\'s Family Bakery" autocomplete="organization" maxlength="150">', $errors );
+	$fields .= field( 'sc_business', __( 'Business Name', 'suscipio-site' ), '<input type="text" %s value="' . $v( 'sc_business' ) . '" placeholder="Smith’s Family Bakery" autocomplete="organization" maxlength="150">', $errors );
 	$fields .= field( 'sc_email', __( 'Email Address', 'suscipio-site' ), '<input type="email" %s value="' . $v( 'sc_email' ) . '" placeholder="you@yourbusiness.com" autocomplete="email" inputmode="email" maxlength="254" spellcheck="false" autocapitalize="off">', $errors, ' cf-wide' );
 	$fields .= field( 'sc_service', __( 'Which service do you need help with most?', 'suscipio-site' ), '<span class="cf-select"><select %s>' . str_replace( '%', '%%', $options ) . '</select></span>', $errors, ' cf-wide' );
-	$fields .= field( 'sc_message', __( 'Message', 'suscipio-site' ), '<textarea %s rows="5" maxlength="5000" placeholder="' . esc_attr__( "Tell us what's on your mind. What's the biggest financial headache right now?", 'suscipio-site' ) . '">' . esc_textarea( str_replace( '%', '%%', $values['sc_message'] ?? '' ) ) . '</textarea>', $errors, ' cf-wide' );
+	$fields .= field( 'sc_message', __( 'Message', 'suscipio-site' ), '<textarea %s rows="5" maxlength="5000" placeholder="' . esc_attr__( "Tell us what’s on your mind. What’s the biggest financial headache right now?", 'suscipio-site' ) . '">' . esc_textarea( str_replace( '%', '%%', $values['sc_message'] ?? '' ) ) . '</textarea>', $errors, ' cf-wide' );
 
 	$privacy = get_privacy_policy_url() ?: home_url( '/privacy-policy/' );
 	$html   .= sprintf(
