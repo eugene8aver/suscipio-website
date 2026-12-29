@@ -1,8 +1,8 @@
 # QA report
 
-Version 2.0.0, 30 December 2026. Preview: https://eugene8aver.github.io/suscipio-website/
+Version 2.1.0, 30 December 2026. Preview: https://eugene8aver.github.io/suscipio-website/
 
-Every result below comes from a check that was run on the published version, commit `0747bd8`, unless it says otherwise. Every new version is checked the same way before it is published, and the [Actions page](https://github.com/eugene8aver/suscipio-website/actions) keeps the logs, results and screenshots.
+Every result below comes from a check that was run on the published version, commit `46bdf71`, unless it says otherwise. Every new version is checked the same way before it is published, and the [Actions page](https://github.com/eugene8aver/suscipio-website/actions) keeps the logs, results and screenshots.
 
 ## Public preview
 
@@ -10,20 +10,20 @@ Opened in clean browsers on a GitHub server, with no login and no earlier visit.
 
 | Browser | Homepage visible, first visit | Reload | Service link, form, pictures | Opening film | Conversation film |
 |---|---|---|---|---|---|
-| Chromium 161 | 5.6 s | 4.7 s | Passed | Follows scrolling both ways | Plays |
-| Firefox 162 | 6.0 s | 6.9 s | Passed | Follows scrolling both ways | Plays |
-| WebKit 27.2 on Linux | 6.3 s | 5.8 s | Passed | Follows scrolling both ways | Plays |
+| Chromium 161 | 5.3 s | 3.1 s | Passed | Follows scrolling both ways | Plays |
+| Firefox 162 | 4.5 s | 4.5 s | Passed | Follows scrolling both ways | Plays |
+| WebKit 27.2 on Linux | 5.2 s | 3.8 s | Passed | Follows scrolling both ways | Plays |
 
 In two earlier runs WebKit on Linux showed the still pictures instead of the opening film. The website now tries a second time when a film stalls while opening. WebKit on macOS, the engine Safari uses, was tested on the public address with an earlier build (`fc20e4c`) at desktop and phone size. Both films worked there.
 
-The preview was also opened from the development Mac in Chromium at 1440 × 900 and 390 × 844. The homepage appeared after about 14 seconds, both films worked, and there were no errors. One earlier attempt from this Mac did not open within 90 seconds. The next one, a few minutes later, did. The cause was not established. It contacted no address other than `eugene8aver.github.io`. These times are mostly Playground's start-up, which ordinary hosting does not have.
+The preview was also opened from the development Mac in Chromium at 1440 × 780, 1280 × 720 and 390 × 844. The opening film started, there were no errors, and the local businesses section, the form and the footer were reviewed by eye. With the build before this one (`0747bd8`), the homepage appeared there after about 14 seconds and both films worked. One attempt from this Mac with an earlier build did not open within 90 seconds. The next one, a few minutes later, did. The cause was not established. It contacted no address other than `eugene8aver.github.io`. These times are mostly Playground's start-up, which ordinary hosting does not have.
 
 ## Checks
 
 | Check | Where | Result |
 |---|---|---|
-| Films, panels, form, pages and menus | WordPress on a GitHub server | 59 passed, 3 skipped |
-| The same suite and the launch page | Public preview | 61 passed, 1 skipped |
+| Films, panels, form, pages and menus | WordPress on a GitHub server | 60 passed, 3 skipped |
+| The same suite and the launch page | Public preview | 62 passed, 1 skipped |
 | Form delivery rules in live mode, with email captured in memory | WordPress on a GitHub server | 17 of 17 passed |
 | Block editor: every block valid, edits save, settings and setup pages work | WordPress on a GitHub server | 9 of 9 passed |
 | Blueprint, checksums, film files and zip contents | GitHub server | 11 of 11 passed |
@@ -34,6 +34,7 @@ The suite covers:
 - **Films:** full-screen coverage, forward and backward scrolling within about one screen, silent playback, pausing off screen, the pause button, a second try when a film stalls, and still pictures with reduced motion or a failed download.
 - **Content and links:** every section, menu link and button, service panels by mouse and keyboard, service preselection, the privacy page and the 404 page.
 - **Form:** validation, submission, errors and use without JavaScript.
+- **Consultation button:** the whole section, from headline to demonstration notice, is visible under the header at 1280 × 720, 1366 × 650, 1440 × 780, 1440 × 900 and 1920 × 950, and every field is at least 44 pixels tall.
 - **Layout:** 320, 375, 390, 430, 768, 1024, 1280, 1440 and 1920 pixels.
 - **Health:** pictures, console errors, failed requests, metadata, and no requests to other companies.
 
@@ -57,10 +58,10 @@ Measured on the website itself, without Playground's start-up. Middle value of t
 
 | | Target | Phone | Desktop |
 |---|---|---|---|
-| Largest Contentful Paint | 2.5 s or less | 1.85 s | 0.94 s |
-| Interaction to Next Paint | 200 ms or less | 40 ms | 40 ms |
+| Largest Contentful Paint | 2.5 s or less | 1.59 s | 0.68 s |
+| Interaction to Next Paint | 200 ms or less | 32 ms | 32 ms |
 | Cumulative Layout Shift | 0.1 or less | 0 | 0 |
-| Downloaded 1.2 seconds after loading, films included | | 557 KB | 5,059 KB |
+| Downloaded 1.2 seconds after loading, films included | | 562 KB | 5,064 KB |
 
 Two earlier builds missed the phone target at 2.53 s. The stylesheet is now printed in the page, which removed the wait. The speed check now stops publication if a target is missed.
 
@@ -68,7 +69,7 @@ The films start downloading after the page has loaded, so they do not delay it. 
 
 During a steady two-second scroll on the public preview, the opening film showed 32 to 35 new pictures a second and the page stayed at 60 frames a second, on desktop and at phone size with a processor slowed four times. This was measured with build `2484f34`.
 
-The phone profile uses a processor slowed four times, a 1.6 Mbit/s connection and 150 ms latency. These are laboratory figures from a GitHub server. WordPress ran inside Playground, which took 0.8 to 0.9 seconds to answer, so real hosting will give different numbers. A run on the development Mac put the phone's Largest Contentful Paint at 1.54 seconds. Interaction to Next Paint comes from scripted clicks and typing. Lighthouse was not run, so there is no Lighthouse score.
+The phone profile uses a processor slowed four times, a 1.6 Mbit/s connection and 150 ms latency. These are laboratory figures from a GitHub server. WordPress ran inside Playground, which took 0.6 seconds to answer, so real hosting will give different numbers. With the earlier build `0747bd8` the same check gave 1.85 seconds on the phone. Interaction to Next Paint comes from scripted clicks and typing. Lighthouse was not run, so there is no Lighthouse score.
 
 ## Copy
 
@@ -77,6 +78,7 @@ The website's text was compared with the client's document. All of it is present
 - "Proudly serving local businesses in [Your City / Region]" ends at "businesses", because no location was supplied.
 - Labels set in capitals in the document use sentence case.
 - The demonstration notices and the privacy policy draft were written for this website.
+- Two short texts beside the photographs, "What Does It Really Cost to Make?" and "Money Out Before Money In", were written for this website. The client should approve them.
 
 ## Known limits
 
