@@ -30,7 +30,13 @@ jobs:
         with: { path: ~/.cache/ms-playwright, key: "browsers-chromium-${{ hashFiles('package-lock.json') }}" }
       - name: Install test browsers
         if: matrix.suite != 'live-mode'
-        run: for try in 1 2 3; do timeout 150 npx playwright install --with-deps chromium && break; done # Downloads sometimes stall.
+        run: | # Downloads sometimes stall. A stopped attempt can leave the system installer locked, so clear it before the next one.
+          for try in 1 2 3; do
+            timeout 150 npx playwright install --with-deps chromium && exit 0
+            sudo pkill -9 apt-get || true
+            sudo dpkg --configure -a || true
+          done
+          exit 1
       - name: Validate the Blueprint, block patterns and zips
         if: matrix.suite == 'live-mode'
         run: npm run build && node tests/blueprint.mjs
@@ -86,7 +92,13 @@ jobs:
       - uses: actions/cache@v4
         with: { path: ~/.cache/ms-playwright, key: "browsers-all-${{ hashFiles('package-lock.json') }}" }
       - name: Install test browsers
-        run: for try in 1 2 3; do timeout 150 npx playwright install --with-deps chromium firefox webkit && break; done # Downloads sometimes stall.
+        run: | # Downloads sometimes stall. A stopped attempt can leave the system installer locked, so clear it before the next one.
+          for try in 1 2 3; do
+            timeout 150 npx playwright install --with-deps chromium firefox webkit && exit 0
+            sudo pkill -9 apt-get || true
+            sudo dpkg --configure -a || true
+          done
+          exit 1
       - name: Wait until this build is live
         run: |
           for i in $(seq 40); do curl -s -m 10 "${SITE_URL}build.json?$i" | grep -q "$GITHUB_SHA" && exit 0; sleep 5; done; exit 1

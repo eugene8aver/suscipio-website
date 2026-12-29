@@ -39,6 +39,7 @@ add_action( 'wp_enqueue_scripts', 'suscipio_enqueue_assets' );
  */
 function suscipio_enqueue_assets(): void {
 	wp_enqueue_style( 'suscipio', get_theme_file_uri( 'assets/css/site.css' ), array(), SUSCIPIO_THEME_VERSION );
+	wp_style_add_data( 'suscipio', 'path', get_theme_file_path( 'assets/css/site.css' ) ); // Lets WordPress print it in the page.
 	wp_enqueue_script(
 		'suscipio',
 		get_theme_file_uri( 'assets/js/site.js' ),
@@ -47,6 +48,9 @@ function suscipio_enqueue_assets(): void {
 		array( 'strategy' => 'defer', 'in_footer' => true )
 	);
 }
+
+// Print the stylesheet in the page: on a slow phone connection, text then appears without waiting for a second request.
+add_filter( 'styles_inline_size_limit', static fn(): int => 100_000 );
 
 // The design uses no emoji, so skip the script WordPress adds to draw them on old browsers.
 remove_action( 'wp_head', 'print_emoji_detection_script', 7 );

@@ -56,4 +56,5 @@ await browser.close();
 writeFileSync( path.join( out, 'performance.json' ), JSON.stringify( report, null, '\t' ) );
 console.log( JSON.stringify( report, null, 2 ) );
 const bad = Object.entries( report ).filter( ( [ , r ] ) => r.lcp > 2500 || r.cls > 0.1 || r.inp > 200 );
+process.exitCode = bad.length ? 1 : 0;
 bad.forEach( ( [ name ] ) => console.log( `${ name } misses a target (LCP 2500 ms, CLS 0.1, INP 200 ms)` ) );
