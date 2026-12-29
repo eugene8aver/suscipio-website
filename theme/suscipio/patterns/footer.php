@@ -6,8 +6,8 @@
  * Inserter: false
  */
 ?>
-<!-- wp:group {"className":"container site-footer__inner","layout":{"type":"default"}} -->
-<div class="wp-block-group container site-footer__inner"><!-- wp:site-logo {"width":212,"className":"site-footer__logo"} /-->
+<!-- wp:group {"className":"site-footer__inner","layout":{"type":"default"}} -->
+<div class="wp-block-group site-footer__inner"><!-- wp:site-logo {"width":180,"className":"site-footer__logo"} /-->
 
 <!-- wp:list {"className":"site-footer__links"} -->
 <ul class="wp-block-list site-footer__links"><!-- wp:list-item -->

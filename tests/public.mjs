@@ -29,8 +29,22 @@ for ( const name of ( process.env.BROWSERS || 'chromium,firefox,webkit' ).split(
 		result.firstVisitSeconds = +( ( Date.now() - started ) / 1000 ).toFixed( 1 );
 		const site = await findSite( page, 20_000 );
 		result.heading = await site.locator( 'h1' ).textContent();
-		await page.waitForTimeout( 1600 );
+		/* The films need H.264, which Playwright's Linux builds of Firefox and WebKit may lack. The stills stand in there. */
+		result.plays = await site.evaluate( () => document.createElement( 'video' ).canPlayType( 'video/mp4; codecs="avc1.640028"' ) );
+		await site.locator( '.hero__film.is-live' ).waitFor( { timeout: 20_000 } ).catch( () => {} );
+		await page.waitForTimeout( 1200 );
 		await page.screenshot( { path: path.join( out, `public-${ name }.png` ) } );
+		result.film = await site.evaluate( async () => {
+			const video = document.querySelector( '.film--growth video' );
+			const at = async ( y ) => { scrollTo( { top: y, behavior: 'instant' } ); await new Promise( ( r ) => setTimeout( r, 1500 ) ); return +video.currentTime.toFixed( 2 ); };
+			return { live: !! document.querySelector( '.hero__film.is-live' ), size: video.videoWidth, forward: await at( innerHeight * 0.6 ), back: await at( innerHeight * 0.2 ) };
+		} );
+		await site.evaluate( () => scrollTo( { top: innerHeight, behavior: 'instant' } ) );
+		await page.waitForTimeout( 1500 );
+		await page.screenshot( { path: path.join( out, `public-${ name }-drawing.png` ) } );
+		await site.locator( '.film--consultation' ).evaluate( ( e ) => e.scrollIntoView( { block: 'center', behavior: 'instant' } ) );
+		result.conversation = await site.waitForFunction( () => document.querySelector( '.film--consultation video' ).currentTime > 0.3, null, { timeout: 15_000 } ).then( () => 'plays', () => 'still' );
+		await site.locator( '.service' ).nth( 1 ).getByRole( 'button' ).click();
 		await site.locator( '.service' ).nth( 1 ).getByRole( 'link' ).click();
 		await site.fill( '#sc_name', 'Test Person' );
 		await site.fill( '#sc_business', 'Test Bakery' );
@@ -56,7 +70,7 @@ for ( const name of ( process.env.BROWSERS || 'chromium,firefox,webkit' ).split(
 		/* Playground's service worker makes Firefox log one message, with no address, each
 		   time the inner frame opens. Accept only that message, and only if everything loaded. */
 		const unexpected = problems.filter( ( p ) => ! ( name === 'firefox' && p.includes( 'Failed to load ‘’' ) && p.includes( '/sw.js' ) ) );
-		result.ok = result.service === 'controllership' && /Stress to Strategy/.test( result.heading ) && ! result.adminBar && ! result.brokenImages.length && ! unexpected.length;
+		result.ok = result.service === 'controllership' && /Stress to Strategy/.test( result.heading ) && ! result.adminBar && ! result.brokenImages.length && ! unexpected.length && ( name !== 'chromium' || ( result.film.live && result.film.forward > result.film.back && result.conversation === 'plays' ) );
 	} catch ( error ) {
 		result.ok = false;
 		result.error = error.message.slice( 0, 400 );

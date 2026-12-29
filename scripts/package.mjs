@@ -15,11 +15,12 @@ const list = ( dir ) => readdirSync( dir ).sort().filter( ( n ) => ! n.startsWit
 	return statSync( file ).isDirectory() ? list( file ) : [ file ];
 } );
 
+/* Films are published once, beside the packages, and never packed into them. */
 const zip = ( from, folder ) => {
 	const local = [];
 	const central = [];
 	let offset = 0;
-	for ( const file of list( from ) ) {
+	for ( const file of list( from ).filter( ( f ) => ! f.endsWith( '.mp4' ) ) ) {
 		const data = readFileSync( file );
 		const squeezed = deflateRawSync( data, { level: 9 } );
 		const store = squeezed.length >= data.length;
@@ -56,6 +57,9 @@ const zip = ( from, folder ) => {
 	return Buffer.concat( [ ...local, directory, end ] );
 };
 
+/* The theme names the films it needs; a missing one must stop the build, not surface on the website. */
+const films = JSON.parse( readFileSync( path.join( root, 'theme/suscipio/assets/film/films.json' ), 'utf8' ) );
+
 rmSync( dist, { recursive: true, force: true } );
 mkdirSync( path.join( dist, 'packages' ), { recursive: true } );
 const packages = {};
@@ -77,10 +81,14 @@ writeFileSync( path.join( dist, 'build.json' ), JSON.stringify( { version, commi
 
 cpSync( path.join( root, 'launcher' ), dist, { recursive: true } );
 const page = path.join( dist, 'index.html' );
-writeFileSync( page, readFileSync( page, 'utf8' ).replaceAll( '{{BASE}}', base ) );
+writeFileSync( page, readFileSync( page, 'utf8' ).replaceAll( '{{BASE}}', base ).replace( '{{FILM_LARGE}}', films.growth.large ).replace( '{{FILM_SMALL}}', films.growth.small ) );
 const assets = path.join( dist, 'assets' );
 mkdirSync( assets, { recursive: true } );
-for ( const file of [ 'images/suscipio-logo-480.webp', 'images/suscipio-icon-32.png', 'images/suscipio-icon-180.png', 'images/suscipio-social-1200.jpg', 'fonts/schibsted-grotesk-latin-wght-normal.woff2', 'fonts/frank-ruhl-libre-latin-wght-normal.woff2', 'fonts/OFL-frank-ruhl-libre.txt', 'fonts/OFL-schibsted-grotesk.txt' ] ) {
+for ( const file of [ 'images/suscipio-logo-480.webp', 'images/suscipio-icon-32.png', 'images/suscipio-icon-180.png', 'images/suscipio-social-1200.jpg', 'film/growth-start.webp', 'film/growth-start-small.webp', 'fonts/instrument-sans-latin.woff2', 'fonts/noto-serif-display-latin.woff2', 'fonts/OFL-instrument-sans.txt', 'fonts/OFL-noto-serif-display.txt' ] ) {
 	cpSync( path.join( root, 'theme/suscipio/assets', file ), path.join( assets, path.basename( file ) ) );
+}
+mkdirSync( path.join( dist, 'media' ) );
+for ( const file of Object.values( films ).flatMap( ( sizes ) => Object.values( sizes ) ) ) {
+	cpSync( path.join( root, 'media', file ), path.join( dist, 'media', file ) );
 }
 console.log( packages );

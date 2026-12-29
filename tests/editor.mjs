@@ -44,7 +44,7 @@ for ( const { id, slug } of ids ) {
 	if ( slug === 'home' ) {
 		const canvas = page.frameLocator( 'iframe[name="editor-canvas"]' );
 		report( await canvas.locator( '.consultation-form .cf-submit' ).waitFor( { timeout: 20_000 } ).then( () => true, () => false ), 'home: the form previews inside the editor' );
-		report( await canvas.locator( '.hero h1' ).evaluate( ( e ) => getComputedStyle( e ).fontFamily.includes( 'Frank' ) ), 'home: the editor uses the website typography' );
+		report( await canvas.locator( '.hero h1' ).evaluate( ( e ) => getComputedStyle( e ).fontFamily.includes( 'Noto Serif Display' ) ), 'home: the editor uses the website typography' );
 		await page.screenshot( { path: path.join( root, 'qa-output/editor-home.png' ) } );
 		const saved = await page.evaluate( async () => {
 			const { select, dispatch } = window.wp.data;

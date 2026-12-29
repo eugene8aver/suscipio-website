@@ -1,4 +1,4 @@
-// Renders the 1200x630 sharing image from the approved logo, fonts and lead photograph.
+// Renders the 1200x630 sharing image from the approved logo, fonts and the finished frame of the opening film.
 // Usage: node scripts/build-social.mjs   (run after build-images.mjs)
 import { chromium } from 'playwright';
 import sharp from 'sharp';
@@ -9,17 +9,16 @@ const assets = path.resolve(import.meta.dirname, '../theme/suscipio/assets');
 const data = async (file, type) => `data:${type};base64,${(await fs.readFile(path.join(assets, file))).toString('base64')}`;
 const [logo, photo, serif] = await Promise.all([
   data('images/suscipio-logo-1308.webp', 'image/webp'),
-  data('images/advisor-client-meeting-1600.webp', 'image/webp'),
-  data('fonts/frank-ruhl-libre-latin-wght-normal.woff2', 'font/woff2'),
+  data('film/growth-complete.webp', 'image/webp'),
+  data('fonts/noto-serif-display-latin.woff2', 'font/woff2'),
 ]);
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 await page.setContent(`<style>
-@font-face{font-family:F;src:url(${serif});font-weight:300 900}
-*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;display:grid;grid-template-columns:640px 560px;background:#fff}
-.t{padding:64px 48px 0 64px}.t img{width:300px;display:block}h1{margin-top:84px;font:500 58px/1.08 F;letter-spacing:-.016em;color:#0b1f3a}
-.p{background:url(${photo}) 44% 30%/cover}.l{position:absolute;left:0;bottom:0;width:1200px;height:14px;background:#0b7a55}
-</style><div class=t><img src="${logo}"><h1>Financial leadership for local business owners</h1></div><div class=p></div><div class=l></div>`);
+@font-face{font-family:F;src:url(${serif});font-weight:400 600}
+*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;position:relative;background:linear-gradient(80deg,rgba(0,18,40,.86) 18%,rgba(0,18,40,.5) 55%,rgba(0,18,40,.1)),url(${photo}) 50% 0/cover}
+.p{position:absolute;left:0;top:0;padding:30px 34px 28px 64px;background:#fff;border-radius:0 0 4px 0}.p img{width:290px;display:block}h1{position:absolute;left:64px;bottom:60px;width:900px;font:400 88px/1 F;letter-spacing:-.022em;color:#fff}
+</style><div class=p><img src="${logo}"></div><h1>Financial leadership for local business owners</h1>`);
 await page.evaluate(() => document.fonts.ready);
 const file = 'suscipio-social-1200.jpg';
 const out = await sharp(await page.screenshot()).jpeg({ quality: 84, mozjpeg: true }).toFile(path.join(assets, 'images', file));

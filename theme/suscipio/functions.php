@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const SUSCIPIO_THEME_VERSION = '1.0.0';
+const SUSCIPIO_THEME_VERSION = '2.0.0';
 
 add_action( 'after_setup_theme', 'suscipio_theme_setup' );
 /**
@@ -58,7 +58,7 @@ add_action( 'wp_head', 'suscipio_preload_fonts', 2 );
  * Preload the two self-hosted font files so headings do not reflow.
  */
 function suscipio_preload_fonts(): void {
-	foreach ( array( 'frank-ruhl-libre-latin-wght-normal', 'schibsted-grotesk-latin-wght-normal' ) as $font ) {
+	foreach ( array( 'noto-serif-display-latin', 'instrument-sans-latin' ) as $font ) {
 		printf(
 			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
 			esc_url( get_theme_file_uri( "assets/fonts/{$font}.woff2" ) )
@@ -66,34 +66,101 @@ function suscipio_preload_fonts(): void {
 	}
 }
 
-add_filter( 'render_block_core/image', 'suscipio_image_sizes', 20, 2 );
+add_action( 'wp_head', 'suscipio_early_state', 0 );
 /**
- * Tell the browser how wide each art-directed photograph really is.
+ * Tell the stylesheet, before anything is drawn, whether scripts run and motion is welcome.
  *
- * WordPress assumes images span the viewport, which would download files far
- * larger than these layouts need.
+ * Without this the page would first appear in its still form and then jump.
+ */
+function suscipio_early_state(): void {
+	wp_print_inline_script_tag( "document.documentElement.classList.add('js',matchMedia('(prefers-reduced-motion: reduce)').matches?'still':'motion')" );
+}
+
+/**
+ * Address of a film file.
+ *
+ * Films are kept out of the theme package so it stays small. A copy placed in
+ * assets/film/media/ inside the theme is used first; otherwise the film comes
+ * from the address in SUSCIPIO_FILM_BASE.
+ *
+ * @param string $file File name from assets/film/films.json.
+ */
+function suscipio_film_url( string $file ): string {
+	if ( file_exists( get_theme_file_path( "assets/film/media/{$file}" ) ) ) {
+		return get_theme_file_uri( "assets/film/media/{$file}" );
+	}
+	$base = defined( 'SUSCIPIO_FILM_BASE' ) ? SUSCIPIO_FILM_BASE : 'https://eugene8aver.github.io/suscipio-website/media/';
+	return trailingslashit( $base ) . $file;
+}
+
+add_filter( 'render_block_core/image', 'suscipio_image_block', 20, 2 );
+/**
+ * Finish the images this design gives a special role.
+ *
+ * In the editor they are ordinary image blocks. On the website a "film" image
+ * gains its video, a "drawing" is placed inline so it can draw itself, and
+ * photographs state their real width so browsers download the right size.
  *
  * @param string $html  Rendered block.
  * @param array  $block Parsed block.
  */
-function suscipio_image_sizes( string $html, array $block ): string {
-	// Photographs are cropped by height, so each needs more width than its frame.
-	$sizes = array(
-		'hero__media'   => '(min-width: 1000px) 62vw, 100vw',
-		'why__media'    => '(min-width: 1000px) 76vw, 104vw',
-		'local__lead'   => '(min-width: 1000px) 38rem, 100vw',
-		'local__second' => '(min-width: 1000px) 29rem, 72vw',
-		'local__third'  => '(min-width: 1000px) 21rem, 52vw',
-	);
-	$class = $block['attrs']['className'] ?? '';
-	foreach ( $sizes as $name => $value ) {
-		if ( ! str_contains( $class, $name ) ) {
-			continue;
+function suscipio_image_block( string $html, array $block ): string {
+	$classes = explode( ' ', $block['attrs']['className'] ?? '' );
+
+	if ( in_array( 'drawing', $classes, true ) ) {
+		if ( ! preg_match( '#/assets/drawings/([a-z-]+)\.svg"#', $html, $match ) ) {
+			return $html;
 		}
-		$tags = new WP_HTML_Tag_Processor( $html );
-		if ( $tags->next_tag( 'img' ) ) {
-			$tags->set_attribute( 'sizes', $value );
-			$html = $tags->get_updated_html();
+		$file = get_theme_file_path( "assets/drawings/{$match[1]}.svg" );
+		$svg  = is_readable( $file ) ? trim( (string) file_get_contents( $file ) ) : '';
+		return $svg ? preg_replace_callback( '#<img[^>]*>#', static fn() => str_replace( '<svg ', '<svg aria-hidden="true" focusable="false" ', $svg ), $html, 1 ) : $html;
+	}
+
+	$photographs = array(
+		'local__potter' => '(min-width: 900px) 62vw, 100vw',
+		'local__vat'    => '(min-width: 900px) 42vw, 86vw',
+		'local__studio' => '(min-width: 900px) 34vw, 70vw',
+	);
+	$tags = new WP_HTML_Tag_Processor( $html );
+	if ( ! $tags->next_tag( 'img' ) ) {
+		return $html;
+	}
+	$photograph = array_intersect( $classes, array_keys( $photographs ) );
+	if ( $photograph ) {
+		$tags->set_attribute( 'sizes', $photographs[ reset( $photograph ) ] );
+		return $tags->get_updated_html();
+	}
+	if ( ! array_intersect( $classes, array( 'film', 'film-end' ) ) ) {
+		return $html;
+	}
+
+	// Stills: one file for phones, one for larger screens.
+	$source = (string) $tags->get_attribute( 'src' );
+	if ( str_contains( $source, '/assets/film/' ) ) {
+		$tags->set_attribute( 'srcset', str_replace( '.webp', '-small.webp', $source ) . ' 960w, ' . $source . ' 1600w' );
+		$tags->set_attribute( 'sizes', in_array( 'film--consultation', $classes, true ) ? '(min-width: 900px) 64vw, 100vw' : 'max(100vw, 120vh)' );
+		$tags->set_attribute( 'width', '1600' );
+		$tags->set_attribute( 'height', '900' );
+	}
+	$opening = in_array( 'film--growth', $classes, true );
+	$tags->set_attribute( 'decoding', 'async' );
+	$tags->set_attribute( 'fetchpriority', $opening ? 'high' : 'low' );
+	if ( $opening ) {
+		$tags->remove_attribute( 'loading' );
+	} else {
+		$tags->set_attribute( 'loading', 'lazy' );
+	}
+	$html = $tags->get_updated_html();
+
+	$films = wp_json_file_decode( get_theme_file_path( 'assets/film/films.json' ), array( 'associative' => true ) );
+	foreach ( $films ?: array() as $name => $files ) {
+		if ( in_array( "film--{$name}", $classes, true ) ) {
+			$video = sprintf(
+				'<video class="film__video" data-large="%s" data-small="%s" preload="none" muted playsinline disablepictureinpicture tabindex="-1" aria-hidden="true"></video>',
+				esc_url( suscipio_film_url( $files['large'] ) ),
+				esc_url( suscipio_film_url( $files['small'] ) )
+			);
+			$html = str_replace( '</figure>', $video . '</figure>', $html );
 		}
 	}
 	return $html;

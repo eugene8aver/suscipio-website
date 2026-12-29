@@ -2,24 +2,28 @@
 /**
  * Title: Why Suscipio
  * Slug: suscipio/why
- * Description: Looking backward and looking ahead, followed by the three commitments.
+ * Description: Looking backward and looking ahead, followed by the consultation film and the three commitments.
  * Categories: suscipio
  * Viewport Width: 1440
  */
 ?>
-<!-- wp:group {"tagName":"section","metadata":{"name":"Why Suscipio"},"className":"section why","layout":{"type":"default"}} -->
-<section id="why-us" class="wp-block-group section why"><!-- wp:group {"className":"container why__heading","layout":{"type":"default"}} -->
-<div class="wp-block-group container why__heading"><!-- wp:paragraph {"className":"section__label"} -->
+<!-- wp:group {"tagName":"section","metadata":{"name":"Why Suscipio"},"className":"why","layout":{"type":"default"}} -->
+<section id="why-us" class="wp-block-group why"><!-- wp:group {"className":"why__heading","layout":{"type":"default"}} -->
+<div class="wp-block-group why__heading"><!-- wp:paragraph {"className":"section__label"} -->
 <p class="section__label">Why Suscipio?</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Most Accountants Look Backward. <br>We Look Ahead.</h2>
+<h2 class="wp-block-heading">Most Accountants Look Backward. <br><strong>We Look Ahead.</strong></h2>
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"metadata":{"name":"Timeline"},"className":"horizon","layout":{"type":"default"}} -->
-<div class="wp-block-group horizon"><!-- wp:group {"className":"horizon__past","layout":{"type":"default"}} -->
+<div class="wp-block-group horizon"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"drawing horizon__line"} -->
+<figure class="wp-block-image size-full drawing horizon__line"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/drawings/horizon.svg' ) ); ?>" alt=""/></figure>
+<!-- /wp:image -->
+
+<!-- wp:group {"className":"horizon__past","layout":{"type":"default"}} -->
 <div class="wp-block-group horizon__past"><!-- wp:paragraph -->
 <p>Most accounting firms are great at one thing: reporting on what already happened. Taxes filed, books closed, boxes checked. But a tax return can't tell you whether you're ready to hire, expand, raise your prices or finally take a real vacation.</p>
 <!-- /wp:paragraph --></div>
@@ -39,8 +43,8 @@
 <!-- /wp:group -->
 
 <!-- wp:group {"className":"why__proof","layout":{"type":"default"}} -->
-<div class="wp-block-group why__proof"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"why__media"} -->
-<figure class="wp-block-image size-full why__media"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/team-reviewing-documents-1600.webp' ) ); ?>" alt="Business professionals talking over documents and a laptop in a bright office lobby"/></figure>
+<div class="wp-block-group why__proof"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"film film\u002d\u002dconsultation"} -->
+<figure class="wp-block-image size-full film film--consultation"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/film/consultation.webp' ) ); ?>" alt="Three people talking over a tablet at a table, with a laptop showing hand-drawn growth charts beside them"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:group {"metadata":{"name":"Commitments"},"className":"why__points","layout":{"type":"default"}} -->

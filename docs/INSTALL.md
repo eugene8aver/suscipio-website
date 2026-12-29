@@ -10,6 +10,8 @@ Needs WordPress 6.7 or later and PHP 8.1 or later. Tested on WordPress 7.2 with 
 4. Go to **Settings → Permalinks**, choose **Post name**, and save.
 5. Go to **Tools → Suscipio Setup** and choose **Add starter content**. This adds the homepage, the privacy policy draft, the images, the logo and the menu.
 
+6. Optional: host the films yourself. Until you do, they play from the preview's address on GitHub. Create the folder `wp-content/themes/suscipio/assets/film/media/` on the server and copy the four files from `media/` into it. The theme then uses those copies. If the films cannot be reached, still pictures are shown instead. Updating the theme removes that folder, so copy the files again after an update.
+
 The setup button only adds what is missing. It never overwrites a page that already exists, so it is safe on a site with content. It does set the site title, tagline, icon and homepage.
 
 ## Edit
@@ -19,6 +21,7 @@ The setup button only adds what is missing. It never overwrites a page that alre
 - **Header and footer layout:** Appearance → Editor → Patterns → Template Parts.
 - **Colours, type and spacing:** Appearance → Editor → Styles.
 - **Search description of a page:** the page's Excerpt.
+- **Service panels and drawings:** Pages → Home. Keep each block's Advanced → Additional CSS class, because the design depends on it.
 - **Services in the form:** `services()` in `plugin/suscipio-site/includes/form.php`.
 
 ## Turn on real form submissions

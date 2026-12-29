@@ -18,8 +18,6 @@ add_action( 'admin_post_suscipio_setup', __NAMESPACE__ . '\\handle' );
 const HOME_PATTERNS = array( 'suscipio/hero', 'suscipio/services', 'suscipio/why', 'suscipio/local', 'suscipio/consultation' );
 
 const ALT_TEXT = array(
-	'advisor-client-meeting'   => 'A business advisor smiling across the table while meeting with a client, with documents and a laptop between them',
-	'team-reviewing-documents' => 'Business professionals talking over documents and a laptop in a bright office lobby',
 	'cheesemakers-copper-vat'  => 'Two cheesemakers working together lifting cheesecloth from a large copper vat',
 	'potter-at-wheel'          => 'A potter in a clay-dusted apron shaping a vessel on the wheel in his studio',
 	'studio-owner-on-phone'    => 'A clothing maker taking a call at her laptop, with sketches and garments behind her',

@@ -10,7 +10,7 @@ const port = Number( process.argv[ 2 ] || 9500 );
 const prefix = '/suscipio-website/';
 const runtime = process.env.RUNTIME_ORIGIN || 'https://eugene8aver.github.io';
 const cache = path.join( root, '.playground/runtime' );
-const types = { html: 'text/html; charset=utf-8', js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', json: 'application/json', wasm: 'application/wasm', zip: 'application/zip', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', svg: 'image/svg+xml', woff2: 'font/woff2' };
+const types = { html: 'text/html; charset=utf-8', js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', json: 'application/json', wasm: 'application/wasm', zip: 'application/zip', webp: 'image/webp', mp4: 'video/mp4', png: 'image/png', jpg: 'image/jpeg', svg: 'image/svg+xml', woff2: 'font/woff2' };
 
 spawnSync( process.execPath, [ path.join( root, 'scripts/package.mjs' ) ], { stdio: 'inherit', env: { ...process.env, PUBLIC_BASE: `http://127.0.0.1:${ port }${ prefix }` } } );
 

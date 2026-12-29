@@ -17,7 +17,7 @@ $( 'retry' ).addEventListener( 'click', () => window.location.reload() );
 let done = 0;
 const progress = ( value, text ) => {
 	done = Math.max( done, value );
-	$( 'line' ).style.setProperty( '--done', `${ done }%` );
+	$( 'line' ).style.setProperty( '--done', String( done ) );
 	$( 'line' ).setAttribute( 'aria-valuenow', String( Math.round( done ) ) );
 	if ( text ) {
 		$( 'step' ).textContent = text;
@@ -72,6 +72,11 @@ const start = async () => {
 		onClientConnected: () => {
 			clearInterval( ease );
 			progress( 60, captions[ 0 ] );
+			/* WordPress itself is here, so the line is free: have the opening film ready for the first scroll. */
+			const size = innerWidth >= 1100 && innerWidth * Math.min( devicePixelRatio || 1, 2 ) > 1300 ? 'large' : 'small';
+			if ( ! navigator.connection?.saveData && ! matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
+				fetch( new URL( 'media/' + document.body.dataset[ size ], import.meta.url ), { priority: 'low' } ).catch( () => {} );
+			}
 		},
 		onBlueprintStepCompleted: () => {
 			finished += 1;
@@ -97,11 +102,15 @@ const start = async () => {
 		await new Promise( ( r ) => setTimeout( r, 100 ) );
 	}
 	await page().fonts?.ready;
+	/* Browsers show a frame's title as a floating tooltip over the whole website, so name it another way. */
+	const inner = frame.contentDocument.querySelector( 'iframe' );
+	inner.removeAttribute( 'title' );
+	inner.setAttribute( 'aria-label', 'Suscipio Consulting Inc. website' );
 	clearTimeout( slow );
 	progress( 100, 'Ready' );
 	frame.classList.remove( 'is-waiting' );
 	launch.classList.add( 'is-done' );
-	setTimeout( () => launch.remove(), 400 );
+	setTimeout( () => launch.remove(), 800 );
 	frame.focus();
 	performance.mark( 'preview-ready' );
 };

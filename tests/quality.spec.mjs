@@ -23,7 +23,8 @@ for ( const width of [ 320, 375, 390, 430, 768, 1024, 1280, 1440, 1920 ] ) {
 				return {
 					scroll: document.documentElement.scrollWidth - view,
 					outside: text.filter( ( e ) => { const b = e.getBoundingClientRect(); return b.width && ( b.right > view + 1 || b.left < -1 ); } ).map( name ),
-					clipped: text.filter( ( e ) => getComputedStyle( e ).display !== 'inline' && e.scrollWidth > e.clientWidth + 2 ).map( name ),
+					/* The words themselves, so a larger tap area around a button does not count. */
+					clipped: text.filter( ( e ) => { if ( getComputedStyle( e ).display === 'inline' ) return false; const words = document.createRange(); words.selectNodeContents( e ); const [ a, b, css ] = [ words.getBoundingClientRect(), e.getBoundingClientRect(), getComputedStyle( e ) ]; return a.width && ( a.right > b.right - parseFloat( css.paddingRight ) + 2 || a.left < b.left + parseFloat( css.paddingLeft ) - 2 ); } ).map( name ),
 					small: [ ...document.querySelectorAll( 'a, button, select, input' ) ].filter( shown ).filter( ( e ) => { const b = e.getBoundingClientRect(); return getComputedStyle( e ).display !== 'inline' && b.height < 24; } ).map( name ),
 				};
 			} );
@@ -37,12 +38,14 @@ test( 'every image loads, has alt text and keeps its proportions', async ( { sit
 	const images = await site.evaluate( async () => {
 		const all = [ ...document.images ];
 		for ( const image of all ) { image.loading = 'eager'; image.scrollIntoView(); await image.decode().catch( () => {} ); }
-		return all.map( ( i ) => ( { src: i.currentSrc.split( '/' ).pop(), ok: i.complete && i.naturalWidth > 0, alt: i.alt, fit: getComputedStyle( i ).objectFit, skew: Math.abs( ( i.getBoundingClientRect().width / i.getBoundingClientRect().height ) / ( i.naturalWidth / i.naturalHeight ) - 1 ) } ) );
+		return all.map( ( i ) => ( { src: i.currentSrc.split( '/' ).pop(), ok: i.complete && i.naturalWidth > 0, alt: i.getAttribute( 'alt' ), fit: getComputedStyle( i ).objectFit, skew: Math.abs( ( i.getBoundingClientRect().width / i.getBoundingClientRect().height ) / ( i.naturalWidth / i.naturalHeight ) - 1 ) } ) );
 	} );
-	expect( images.length ).toBeGreaterThanOrEqual( 7 );
+	expect( images.length ).toBeGreaterThanOrEqual( 6 );
+	expect( images.filter( ( i ) => /potter|vat|studio/.test( i.src ) && i.alt.length > 20 ).length, 'photographs are described' ).toBe( 3 );
+	expect( images.filter( ( i ) => /team-reviewing|advisor-client/.test( i.src ) ), 'retired photographs' ).toEqual( [] );
 	for ( const image of images ) {
 		expect( image.ok, image.src ).toBe( true );
-		expect( image.alt, image.src ).not.toBe( '' );
+		expect( image.alt, image.src ).not.toBeNull(); // Empty marks a decorative picture.
 		expect( image.fit === 'cover' || image.skew < 0.02, `${ image.src } is not stretched` ).toBe( true );
 	}
 } );
@@ -60,10 +63,10 @@ test( 'accessibility scan: homepage, form errors, confirmation, privacy and 404'
 	await scan( site, '404' );
 } );
 
-test( 'reduced motion: the timeline and photograph are complete without animation', async ( { site } ) => {
-	expect( await site.evaluate( () => getComputedStyle( document.querySelector( '.horizon' ), '::after' ).transform ), 'drawn before it is scrolled to' ).toBe( 'none' );
+test( 'reduced motion: every drawing is complete without animation', async ( { site } ) => {
+	expect( await site.evaluate( () => [ ...document.querySelectorAll( '.drawing .stroke' ) ].filter( ( s ) => parseFloat( getComputedStyle( s ).strokeDashoffset ) !== 0 ).length ), 'drawn before it is scrolled to' ).toBe( 0 );
 	expect( await site.evaluate( () => getComputedStyle( document.documentElement ).scrollBehavior ) ).toBe( 'auto' );
-	expect( await site.evaluate( () => document.getAnimations().filter( ( a ) => a.playState === 'running' ).length ) ).toBe( 0 );
+	await expect.poll( () => site.evaluate( () => document.getAnimations().filter( ( a ) => a.playState === 'running' ).length ) ).toBe( 0 );
 } );
 
 test( 'metadata: title, description, sharing image, icon, structured data and noindex', async ( { site, home } ) => {

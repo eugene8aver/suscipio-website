@@ -25,4 +25,7 @@ for ( const [ name, info ] of Object.entries( build.packages ) ) {
 	const text = execFileSync( 'unzip', [ '-p', path.join( dist, info.file ) ], { encoding: 'latin1', maxBuffer: 5e7 } );
 	report( ! /gmail\.com|\/Users\/|ghp_|gho_|BEGIN [A-Z ]*PRIVATE KEY/.test( text ), `${ name } contains no addresses, local paths or keys` );
 }
+const films = Object.values( JSON.parse( readFileSync( path.join( dist, '../theme/suscipio/assets/film/films.json' ), 'utf8' ) ) ).flatMap( ( f ) => Object.values( f ) );
+report( films.length === 4 && films.every( ( f ) => read( 'media/' + f ).subarray( 4, 8 ).toString() === 'ftyp' ), 'every film the theme names is published beside the packages' );
+report( Object.values( build.packages ).every( ( p ) => p.bytes < 3_000_000 ), `films stay out of the packages (${ Object.values( build.packages ).map( ( p ) => Math.round( p.bytes / 1024 ) + ' KB' ).join( ', ' ) })` );
 process.exit( failed ? 1 : 0 );

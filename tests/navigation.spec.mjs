@@ -47,6 +47,7 @@ for ( const [ label, target ] of [ [ 'Schedule a Call', '#consultation' ], [ 'Vi
 for ( const [ service, value ] of [ [ 'Fractional CFO', 'fractional-cfo' ], [ 'Controllership', 'controllership' ], [ 'ERP Implementation', 'erp-implementation' ], [ 'Process Improvement', 'process-improvement' ] ] ) {
 	test( `service link preselects ${ service }`, async ( { site } ) => {
 		const row = site.locator( '.service', { has: site.getByRole( 'heading', { name: service, exact: true } ) } );
+		await row.getByRole( 'button', { name: service } ).click();
 		await row.getByRole( 'link' ).click();
 		await expectAtTop( site, '#consultation' );
 		await expect( site.locator( '#sc_service' ) ).toHaveValue( value );
@@ -96,10 +97,11 @@ test( 'keyboard: skip link, visible focus, and a complete submission without a m
 		seen.push( await site.evaluate( async () => {
 			await new Promise( ( done ) => requestAnimationFrame( () => requestAnimationFrame( done ) ) );
 			const el = document.activeElement;
+			await Promise.all( el.getAnimations().map( ( a ) => a.finished.catch( () => {} ) ) );
 			const css = getComputedStyle( el );
 			const box = el.getBoundingClientRect();
 			const hit = document.elementFromPoint( box.left + box.width / 2, box.top + box.height / 2 );
-			return { text: ( el.textContent || el.getAttribute( 'aria-label' ) || '' ).trim().slice( 0, 40 ), ring: ( css.outlineStyle !== 'none' && parseFloat( css.outlineWidth ) >= 2 && css.outlineColor !== 'rgba(0, 0, 0, 0)' ) || /0px 0px 0px 3px/.test( css.boxShadow ), uncovered: !! hit && ( el === hit || el.contains( hit ) || hit.contains( el ) ) };
+			return { text: ( el.textContent || el.getAttribute( 'aria-label' ) || el.id || el.tagName ).trim().slice( 0, 40 ), ring: ( css.outlineStyle !== 'none' && parseFloat( css.outlineWidth ) >= 2 && css.outlineColor !== 'rgba(0, 0, 0, 0)' ) || /0px 0px 0px 3px/.test( css.boxShadow ), uncovered: !! hit && ( el === hit || el.contains( hit ) || hit.contains( el ) ) };
 		} ) );
 		await page.keyboard.press( 'Tab' );
 	}

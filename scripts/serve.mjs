@@ -23,7 +23,7 @@ const blueprint = path.join( out, `blueprint-${ port }${ check ? '-check' : '' }
 writeFileSync( blueprint, JSON.stringify( { landingPage: '/', steps } ) );
 
 const cli = path.join( root, 'node_modules/@wp-playground/cli/wp-playground.js' );
-const mounts = { 'theme/suscipio': '/wordpress/wp-content/themes/suscipio', 'plugin/suscipio-site': '/wordpress/wp-content/plugins/suscipio-site', playground: '/setup', tests: '/tests', 'qa-output': '/out' };
+const mounts = { 'theme/suscipio': '/wordpress/wp-content/themes/suscipio', media: '/wordpress/wp-content/themes/suscipio/assets/film/media', 'plugin/suscipio-site': '/wordpress/wp-content/plugins/suscipio-site', playground: '/setup', tests: '/tests', 'qa-output': '/out' };
 const child = spawn( process.execPath, [
 	cli, check ? 'run-blueprint' : 'server',
 	...( check ? [] : [ `--port=${ port }` ] ),

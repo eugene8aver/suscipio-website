@@ -1,5 +1,6 @@
 // Crops, grades and resizes the licensed originals into the theme's image set.
-// Usage: node scripts/build-images.mjs <originals-dir> <logo-file>
+// Usage: node scripts/build-images.mjs <originals-dir> [logo-file]
+// Without a logo file, the logo and icon already in the theme are left as they are.
 // Originals are not committed: docs/ASSETS.md lists every source.
 import sharp from 'sharp';
 import fs from 'node:fs/promises';
@@ -11,14 +12,13 @@ const widths = [480, 768, 1080, 1600];
 
 // Crop boxes are fractions of the original: x, y, width, height.
 const photos = {
-  'advisor-client-meeting': { file: 'hero.jpg', crop: [0.2, 0, 0.72, 1], saturation: 0.92, brightness: 1.02 },
-  'team-reviewing-documents': { file: 'why.jpg', crop: [0, 0.04, 0.9, 0.96], saturation: 0.86, brightness: 1.04 },
-  'cheesemakers-copper-vat': { file: 'vat2.jpg', crop: [0, 0.08, 0.56, 0.92], saturation: 0.74, brightness: 1.03, tint: [0.975, 1, 1.05] },
-  'potter-at-wheel': { file: 'potter.jpg', crop: [0.02, 0, 0.76, 1], saturation: 0.95, brightness: 1.06 },
-  'studio-owner-on-phone': { file: 'studio.jpg', crop: [0.36, 0.08, 0.5, 0.92], saturation: 0.88, brightness: 1 },
+  'cheesemakers-copper-vat': { file: 'vat2.jpg', crop: [0, 0.08, 0.56, 0.92], saturation: 0.62, brightness: 0.98, tint: [0.95, 0.99, 1.05] },
+  'potter-at-wheel': { file: 'potter.jpg', crop: [0.02, 0, 0.76, 1], saturation: 0.95, brightness: 1.04, tint: [1.03, 1, 0.965] },
+  'studio-owner-on-phone': { file: 'studio.jpg', crop: [0.36, 0.08, 0.5, 0.92], saturation: 0.82, brightness: 0.98, tint: [1.02, 1, 0.97] },
 };
 
-const manifest = {};
+const before = JSON.parse(await fs.readFile(path.join(out, 'manifest.json'), 'utf8'));
+const manifest = Object.fromEntries(Object.entries(before).filter(([name]) => name.startsWith('suscipio-')));
 await Promise.all(Object.entries(photos).map(async ([name, p]) => {
   const src = path.join(originals, p.file);
   const { width, height } = await sharp(src).metadata();
@@ -39,22 +39,24 @@ await Promise.all(Object.entries(photos).map(async ([name, p]) => {
   }
 }));
 
-// Logo: only the empty transparent margin is removed. Lossless at every size.
-const mark = await sharp(logo).trim({ threshold: 8 }).png().toBuffer();
-manifest['suscipio-logo'] = [];
-for (const w of [480, 1308]) {
-  const file = `suscipio-logo-${w}.webp`;
-  const r = await sharp(mark).resize(w).webp({ lossless: true, effort: 6 }).toFile(path.join(out, file));
-  manifest['suscipio-logo'].push({ file, width: r.width, height: r.height, filesize: r.size });
-}
+if (logo) {
+  // Logo: only the empty transparent margin is removed. Lossless at every size.
+  const mark = await sharp(logo).trim({ threshold: 8 }).png().toBuffer();
+  manifest['suscipio-logo'] = [];
+  for (const w of [480, 1308]) {
+    const file = `suscipio-logo-${w}.webp`;
+    const r = await sharp(mark).resize(w).webp({ lossless: true, effort: 6 }).toFile(path.join(out, file));
+    manifest['suscipio-logo'].push({ file, width: r.width, height: r.height, filesize: r.size });
+  }
 
-// Site icon: the symbol cropped from the same file, unchanged.
-const symbol = await sharp(logo).extract({ left: 331, top: 177, width: 319, height: 318 }).png().toBuffer();
-manifest['suscipio-icon'] = [];
-for (const w of [32, 180, 192, 270, 512]) {
-  const file = `suscipio-icon-${w}.png`;
-  const r = await sharp(symbol).resize(w, w, { fit: 'fill' }).png({ compressionLevel: 9, effort: 10, palette: true, quality: 100 }).toFile(path.join(out, file));
-  manifest['suscipio-icon'].push({ file, width: w, height: w, filesize: r.size });
+  // Site icon: the symbol cropped from the same file, unchanged.
+  const symbol = await sharp(logo).extract({ left: 331, top: 177, width: 319, height: 318 }).png().toBuffer();
+  manifest['suscipio-icon'] = [];
+  for (const w of [32, 180, 192, 270, 512]) {
+    const file = `suscipio-icon-${w}.png`;
+    const r = await sharp(symbol).resize(w, w, { fit: 'fill' }).png({ compressionLevel: 9, effort: 10, palette: true, quality: 100 }).toFile(path.join(out, file));
+    manifest['suscipio-icon'].push({ file, width: w, height: w, filesize: r.size });
+  }
 }
 
 const sorted = Object.fromEntries(Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b)));

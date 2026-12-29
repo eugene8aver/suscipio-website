@@ -1,6 +1,6 @@
 {
   "name": "suscipio-website",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "Build and test tooling for the Suscipio Consulting Inc. WordPress theme. Nothing here ships to the website.",
   "type": "module",

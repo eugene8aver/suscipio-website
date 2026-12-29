@@ -280,8 +280,9 @@ function render( array $attributes ): string {
 	}
 
 	$html = '';
+	$demo = '';
 	if ( 'demo' === $mode ) {
-		$html .= '<p class="cf-demo"><strong>' . esc_html__( 'Demonstration form.', 'suscipio-site' ) . '</strong> ' . esc_html__( 'Try it freely: nothing you enter is sent or saved.', 'suscipio-site' ) . '</p>';
+		$demo = '<p class="cf-demo"><strong>' . esc_html__( 'Demonstration form.', 'suscipio-site' ) . '</strong> ' . esc_html__( 'Try it freely: nothing you enter is sent or saved.', 'suscipio-site' ) . '</p>';
 	}
 
 	$status = '';
@@ -298,7 +299,7 @@ function render( array $attributes ): string {
 
 	$privacy = get_privacy_policy_url() ?: home_url( '/privacy-policy/' );
 	$html   .= sprintf(
-		'<form class="cf-form" method="post" action="%1$s" novalidate%2$s>%3$s<div class="cf-trap" aria-hidden="true"><label>%4$s<input type="text" name="sc_website" tabindex="-1" autocomplete="off"></label></div><div class="cf-fields">%5$s</div><button type="submit" class="cf-submit wp-element-button"><span class="cf-submit__label">%6$s</span></button><p class="cf-privacy">%7$s</p></form>',
+		'<form class="cf-form" method="post" action="%1$s" novalidate%2$s>%3$s<div class="cf-trap" aria-hidden="true"><label>%4$s<input type="text" name="sc_website" tabindex="-1" autocomplete="off"></label></div><div class="cf-fields">%5$s</div><button type="submit" class="cf-submit wp-element-button"><span class="cf-submit__label">%6$s</span></button><p class="cf-privacy">%7$s</p>%8$s</form>',
 		esc_url( '#' . ANCHOR ),
 		$received ? ' hidden' : '',
 		wp_nonce_field( NONCE_ACTION, 'suscipio_consultation', true, false ),
@@ -309,7 +310,8 @@ function render( array $attributes ): string {
 			/* translators: %s: privacy policy link */
 			esc_html__( 'Your information is kept private and is never shared or sold. Read our %s.', 'suscipio-site' ),
 			'<a href="' . esc_url( $privacy ) . '">' . esc_html__( 'Privacy Policy', 'suscipio-site' ) . '</a>'
-		)
+		),
+		$demo
 	);
 
 	$message = success_message( $mode );

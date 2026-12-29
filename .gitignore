@@ -7,3 +7,5 @@ dist/
 *.pdf
 qa-output/
 .playground/
+media-originals
+theme/suscipio/assets/film/media/

@@ -40,12 +40,13 @@ test( 'menu button opens the form with general consultation selected', async ( {
 } );
 
 test( 'a service link on a phone brings its form field into view', async ( { site } ) => {
+	await site.locator( '.service' ).nth( 1 ).getByRole( 'button' ).tap();
 	await site.locator( '.service' ).nth( 1 ).getByRole( 'link' ).tap();
 	await expect( site.locator( '#sc_service' ) ).toHaveValue( 'controllership' );
 	await expect( site.locator( '#sc_service' ) ).toBeInViewport();
 } );
 
 test( 'touch targets are at least 44px tall and form text does not trigger zoom', async ( { site } ) => {
-	const small = await site.evaluate( () => [ ...document.querySelectorAll( '.wp-block-button__link, .site-header button, .cf-submit, .cf-field :is(input, select, textarea)' ) ].filter( ( e ) => e.checkVisibility() ).map( ( e ) => ( { text: ( e.textContent || e.id ).trim().slice( 0, 24 ), height: Math.round( e.getBoundingClientRect().height ), font: parseFloat( getComputedStyle( e ).fontSize ) } ) ).filter( ( e ) => e.height < 44 || e.font < 16 ) );
+	const small = await site.evaluate( () => [ ...document.querySelectorAll( '.wp-block-button__link, .site-header button, .service button, .service__details a, .cf-submit, .cf-field :is(input, select, textarea)' ) ].filter( ( e ) => e.checkVisibility() ).map( ( e ) => ( { text: ( e.textContent || e.id ).trim().slice( 0, 24 ), height: Math.round( e.getBoundingClientRect().height ), font: parseFloat( getComputedStyle( e ).fontSize ) } ) ).filter( ( e ) => e.height < 44 || e.font < 16 ) );
 	expect( small ).toEqual( [] );
 } );

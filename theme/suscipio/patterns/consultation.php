@@ -7,9 +7,9 @@
  * Viewport Width: 1440
  */
 ?>
-<!-- wp:group {"tagName":"section","metadata":{"name":"Consultation"},"className":"section consultation","layout":{"type":"default"}} -->
-<section id="consultation" class="wp-block-group section consultation"><!-- wp:group {"className":"container consultation__grid","layout":{"type":"default"}} -->
-<div class="wp-block-group container consultation__grid"><!-- wp:group {"className":"consultation__copy","layout":{"type":"default"}} -->
+<!-- wp:group {"tagName":"section","metadata":{"name":"Consultation"},"className":"consultation","layout":{"type":"default"}} -->
+<section id="consultation" class="wp-block-group consultation"><!-- wp:group {"className":"consultation__grid","layout":{"type":"default"}} -->
+<div class="wp-block-group consultation__grid"><!-- wp:group {"className":"consultation__copy","layout":{"type":"default"}} -->
 <div class="wp-block-group consultation__copy"><!-- wp:heading -->
 <h2 class="wp-block-heading">Let's Get Your Finances on Track</h2>
 <!-- /wp:heading -->

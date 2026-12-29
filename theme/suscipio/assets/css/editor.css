@@ -1,4 +1,9 @@
-/* Editor canvas adjustments: everything visible, nothing animated. */
-.hero__media img { animation: none; }
+/* Editor canvas adjustments: everything visible, nothing animated or pinned. */
 .site-header { position: static; }
-.editor-styles-wrapper .section { max-width: none; }
+.site-header::before { box-shadow: none; }
+.hero { grid-template-rows: minmax(46rem, auto) auto; }
+.hero h1 strong { font-size: clamp(3rem, 8.6vw, 8rem); }
+.film--growth > div, .film-end > div, .film--consultation > div { max-width: none !important; width: 100% !important; height: 100% !important; }
+.services__panels { height: auto; }
+.service .drawing img { max-width: 26rem; }
+.horizon__line img { width: 100%; height: 100%; }

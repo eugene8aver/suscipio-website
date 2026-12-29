@@ -1,10 +1,10 @@
 Both fonts are licensed under the SIL Open Font License 1.1 (see the OFL files here).
+They may be used commercially and hosted with this website at no cost.
 
-frank-ruhl-libre-latin-wght-normal.woff2
-  Modified from the Latin subset published by Fontsource. The only change: kerning
-  pairs that include the space character were removed, so word gaps in headings are
-  even. Rebuild with scripts/even-word-spacing.py. The project declares no Reserved
-  Font Name.
+noto-serif-display-latin.woff2
+  Noto Serif Display, from the Google Fonts repository. Modified: reduced to Latin
+  characters, width fixed at 87.5, weight limited to 400-600.
 
-schibsted-grotesk-latin-wght-normal.woff2
-  Unmodified Latin subset published by Fontsource.
+instrument-sans-latin.woff2
+  Instrument Sans, from the Google Fonts repository. Modified: reduced to Latin
+  characters and normal width.

@@ -6,7 +6,7 @@
 	<title>Suscipio Consulting Inc. | Client preview</title>
 	<meta name="description" content="Client preview of the Suscipio Consulting Inc. website, running on WordPress.">
 	<meta name="robots" content="noindex, nofollow">
-	<meta name="theme-color" content="#0b1f3a">
+	<meta name="theme-color" content="#00162e">
 	<meta property="og:type" content="website">
 	<meta property="og:title" content="Suscipio Consulting Inc.: client preview">
 	<meta property="og:description" content="Financial leadership for local business owners. Preview of the new website.">
@@ -18,14 +18,15 @@
 	<meta name="twitter:card" content="summary_large_image">
 	<link rel="icon" href="assets/suscipio-icon-32.png" sizes="32x32">
 	<link rel="apple-touch-icon" href="assets/suscipio-icon-180.png">
-	<link rel="preload" href="assets/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-	<link rel="preload" href="assets/frank-ruhl-libre-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="assets/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="assets/noto-serif-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="launcher.css">
 	<script type="module" src="launcher.js"></script>
 </head>
-<body>
+<body data-large="{{FILM_LARGE}}" data-small="{{FILM_SMALL}}">
 	<main class="launch" id="launch">
-		<img class="launch__logo" src="assets/suscipio-logo-480.webp" width="240" height="58" alt="Suscipio Consulting Inc.">
+		<img class="launch__scene" src="assets/growth-start.webp" srcset="assets/growth-start-small.webp 960w, assets/growth-start.webp 1600w" sizes="max(100vw, 178vh)" alt="">
+		<div class="launch__plate"><img src="assets/suscipio-logo-480.webp" width="180" height="44" alt="Suscipio Consulting Inc."></div>
 		<div class="launch__body">
 			<h1 id="title">Opening your website preview</h1>
 			<p id="detail">The first visit takes a little longer while WordPress starts in your browser.</p>
@@ -38,6 +39,6 @@
 		</div>
 		<noscript><p class="launch__noscript">This preview runs WordPress inside your browser, so it needs JavaScript. Turn on JavaScript and reload the page.</p></noscript>
 	</main>
-	<iframe id="site" title="Suscipio Consulting Inc. website" hidden></iframe>
+	<iframe id="site" aria-label="Suscipio Consulting Inc. website" hidden></iframe>
 </body>
 </html>
