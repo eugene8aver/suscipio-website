@@ -14,7 +14,7 @@ const browser = await chromium.launch();
 const context = await browser.newContext( { viewport: { width: 1440, height: 900 } } );
 /* The login redirect needs cookies, so requests go through the browser context. */
 const homepage = () => context.request.get( base, { timeout: 20_000 } ).then( ( r ) => r.text() ).catch( () => '' );
-for ( let i = 0; ! ( await homepage() ).includes( 'cf-submit' ); i++ ) {
+for ( let i = 0; ! ( await homepage() ).includes( '<form class="cf-form"' ); i++ ) {
 	if ( i > 60 ) { console.error( 'WordPress did not start' ); stop( 1 ); }
 	await new Promise( ( r ) => setTimeout( r, 1000 ) );
 }

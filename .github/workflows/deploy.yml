@@ -51,7 +51,7 @@ jobs:
         env: { SUITE: "${{ matrix.suite }}" }
         run: |
           mkdir -p qa-output && (npm start > qa-output/server.log 2>&1 &)
-          for i in $(seq 90); do curl -s -m 10 http://127.0.0.1:9400/ | grep -q cf-submit && break; sleep 1; done
+          for i in $(seq 90); do curl -s -m 10 http://127.0.0.1:9400/ | grep -q '<form class="cf-form"' && break; sleep 1; done
           case "$SUITE" in
             films-and-form) npm test -- films.spec form.spec ;;
             pages) npm test -- navigation.spec mobile.spec quality.spec no-script.spec launcher.spec ;;
