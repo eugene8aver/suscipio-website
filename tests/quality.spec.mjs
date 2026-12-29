@@ -34,6 +34,26 @@ for ( const width of [ 320, 375, 390, 430, 768, 1024, 1280, 1440, 1920 ] ) {
 	} );
 }
 
+test( 'service names keep some room inside closed panels', async ( { site, page, home } ) => {
+	for ( const width of [ 1100, 1280, 1440, 1920, 2560 ] ) {
+		await page.setViewportSize( { width, height: 900 } );
+		await site.goto( home );
+		await site.evaluate( () => document.fonts.ready.then( () => true ) );
+		await page.waitForTimeout( 200 );
+		const spare = await site.evaluate( () => Math.min( ...[ ...document.querySelectorAll( '.service:not(.is-open) .service__name' ) ].map( ( name ) => {
+			const longest = document.createElement( 'span' );
+			longest.style.cssText = 'position:absolute;visibility:hidden;width:min-content';
+			longest.textContent = name.textContent;
+			name.append( longest );
+			const room = 1 - longest.offsetWidth / name.clientWidth;
+			longest.remove();
+			return room;
+		} ) ) );
+		expect( spare, `${ width }px` ).toBeGreaterThan( 0.03 );
+	}
+	await page.setViewportSize( { width: 1440, height: 900 } );
+} );
+
 test( 'every image loads, has alt text and keeps its proportions', async ( { site } ) => {
 	const images = await site.evaluate( async () => {
 		const all = [ ...document.images ];

@@ -198,7 +198,8 @@ html:not(.js) .home .site-header { position: absolute; }
 .service--untangle { --ground: var(--gold); --text: var(--midnight); --light: var(--emerald-deep); }
 .service :is(h3, a):is(h3, a) { color: inherit; }
 .service :is(a, button):focus-visible { outline-color: currentColor; }
-.service__name { font-size: clamp(1.25rem, 1.78vw, 2.125rem); line-height: 1.05; }
+/* Sized so the longest word, "Implementation", keeps some room in a closed panel. */
+.service__name { font-size: clamp(1.125rem, 1.66vw, 2rem); line-height: 1.05; }
 .service__name button { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
 .service__promise { font-family: var(--serif); font-size: clamp(1.25rem, 1.5vw, 1.625rem); font-weight: 500; line-height: 1.2; }
 .service .is-style-text .wp-block-button__link { --point: var(--light); }
