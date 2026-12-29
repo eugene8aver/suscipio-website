@@ -1,0 +1,23 @@
+{
+  "name": "suscipio-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build and test tooling for the Suscipio Consulting Inc. WordPress theme. Nothing here ships to the website.",
+  "type": "module",
+  "engines": { "node": ">=20.18" },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "build": "node scripts/package.mjs",
+    "test": "playwright test --config tests/playwright.config.mjs",
+    "test:live-mode": "node tests/live-mode.mjs",
+    "test:editor": "node tests/editor.mjs",
+    "test:performance": "node tests/performance.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@wp-playground/cli": "3.1.73",
+    "playwright": "1.66.1",
+    "ajv": "8.21.0",
+    "sharp": "0.35.6"
+  }
+}

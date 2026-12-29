@@ -1,0 +1,186 @@
+{
+  "advisor-client-meeting": [
+    {
+      "file": "advisor-client-meeting-480.webp",
+      "width": 480,
+      "height": 375,
+      "filesize": 13808
+    },
+    {
+      "file": "advisor-client-meeting-768.webp",
+      "width": 768,
+      "height": 600,
+      "filesize": 23648
+    },
+    {
+      "file": "advisor-client-meeting-1080.webp",
+      "width": 1080,
+      "height": 844,
+      "filesize": 35590
+    },
+    {
+      "file": "advisor-client-meeting-1600.webp",
+      "width": 1600,
+      "height": 1250,
+      "filesize": 57692
+    }
+  ],
+  "cheesemakers-copper-vat": [
+    {
+      "file": "cheesemakers-copper-vat-480.webp",
+      "width": 480,
+      "height": 525,
+      "filesize": 27490
+    },
+    {
+      "file": "cheesemakers-copper-vat-768.webp",
+      "width": 768,
+      "height": 841,
+      "filesize": 55660
+    },
+    {
+      "file": "cheesemakers-copper-vat-1080.webp",
+      "width": 1080,
+      "height": 1182,
+      "filesize": 99404
+    },
+    {
+      "file": "cheesemakers-copper-vat-1456.webp",
+      "width": 1456,
+      "height": 1594,
+      "filesize": 190666
+    }
+  ],
+  "potter-at-wheel": [
+    {
+      "file": "potter-at-wheel-480.webp",
+      "width": 480,
+      "height": 355,
+      "filesize": 15420
+    },
+    {
+      "file": "potter-at-wheel-768.webp",
+      "width": 768,
+      "height": 569,
+      "filesize": 29674
+    },
+    {
+      "file": "potter-at-wheel-1080.webp",
+      "width": 1080,
+      "height": 800,
+      "filesize": 48126
+    },
+    {
+      "file": "potter-at-wheel-1600.webp",
+      "width": 1600,
+      "height": 1185,
+      "filesize": 84046
+    }
+  ],
+  "studio-owner-on-phone": [
+    {
+      "file": "studio-owner-on-phone-480.webp",
+      "width": 480,
+      "height": 497,
+      "filesize": 19314
+    },
+    {
+      "file": "studio-owner-on-phone-768.webp",
+      "width": 768,
+      "height": 795,
+      "filesize": 34220
+    },
+    {
+      "file": "studio-owner-on-phone-1080.webp",
+      "width": 1080,
+      "height": 1117,
+      "filesize": 52372
+    },
+    {
+      "file": "studio-owner-on-phone-1300.webp",
+      "width": 1300,
+      "height": 1345,
+      "filesize": 66626
+    }
+  ],
+  "suscipio-icon": [
+    {
+      "file": "suscipio-icon-32.png",
+      "width": 32,
+      "height": 32,
+      "filesize": 2029
+    },
+    {
+      "file": "suscipio-icon-180.png",
+      "width": 180,
+      "height": 180,
+      "filesize": 11181
+    },
+    {
+      "file": "suscipio-icon-192.png",
+      "width": 192,
+      "height": 192,
+      "filesize": 12327
+    },
+    {
+      "file": "suscipio-icon-270.png",
+      "width": 270,
+      "height": 270,
+      "filesize": 19056
+    },
+    {
+      "file": "suscipio-icon-512.png",
+      "width": 512,
+      "height": 512,
+      "filesize": 44452
+    }
+  ],
+  "suscipio-logo": [
+    {
+      "file": "suscipio-logo-480.webp",
+      "width": 480,
+      "height": 117,
+      "filesize": 31536
+    },
+    {
+      "file": "suscipio-logo-1308.webp",
+      "width": 1308,
+      "height": 319,
+      "filesize": 134980
+    }
+  ],
+  "team-reviewing-documents": [
+    {
+      "file": "team-reviewing-documents-480.webp",
+      "width": 480,
+      "height": 288,
+      "filesize": 14494
+    },
+    {
+      "file": "team-reviewing-documents-768.webp",
+      "width": 768,
+      "height": 461,
+      "filesize": 25764
+    },
+    {
+      "file": "team-reviewing-documents-1080.webp",
+      "width": 1080,
+      "height": 648,
+      "filesize": 38416
+    },
+    {
+      "file": "team-reviewing-documents-1600.webp",
+      "width": 1600,
+      "height": 960,
+      "filesize": 61108
+    }
+  ],
+  "suscipio-social": [
+    {
+      "file": "suscipio-social-1200.jpg",
+      "width": 1200,
+      "height": 630,
+      "filesize": 61428
+    }
+  ]
+}

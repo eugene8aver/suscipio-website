@@ -1,0 +1,88 @@
+name: Test, build and deploy the preview
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check ${{ matrix.suite }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [website, live-mode, editor]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+        if: matrix.suite != 'live-mode'
+      - name: Validate the Blueprint, block patterns and zips
+        if: matrix.suite == 'live-mode'
+        run: npm run build && node tests/blueprint.mjs
+      - name: Live-mode delivery rules
+        if: matrix.suite == 'live-mode'
+        run: npm run test:live-mode
+      - name: Editor
+        if: matrix.suite == 'editor'
+        run: npm run test:editor
+      - name: Website
+        if: matrix.suite == 'website'
+        run: |
+          mkdir -p qa-output && (npm start > qa-output/server.log 2>&1 &)
+          for i in $(seq 90); do curl -s -m 10 http://127.0.0.1:9400/ | grep -q cf-submit && break; sleep 1; done
+          npm test
+          npm run test:performance
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "qa-${{ matrix.suite }}", path: qa-output, if-no-files-found: ignore, retention-days: 14 }
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { pages: write, id-token: write, contents: read }
+    environment: { name: github-pages, url: "${{ steps.pages.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: node scripts/package.mjs
+        env: { PUBLIC_BASE: "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/" }
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+      - id: pages
+        uses: actions/deploy-pages@v4
+
+  public:
+    name: Check the public preview
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env: { SITE_URL: "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/", PLAYGROUND: "1" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Wait until this build is live
+        run: |
+          for i in $(seq 40); do curl -s -m 10 "${SITE_URL}build.json?$i" | grep -q "$GITHUB_SHA" && exit 0; sleep 5; done; exit 1
+      - name: First visit in Chromium, Firefox and WebKit
+        run: node tests/public.mjs
+      - run: npm test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: qa-public, path: qa-output, if-no-files-found: ignore, retention-days: 14 }

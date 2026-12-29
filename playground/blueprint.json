@@ -1,0 +1,17 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Suscipio Consulting Inc.",
+		"description": "Client preview of the Suscipio Consulting Inc. website.",
+		"author": "Suscipio Consulting Inc.",
+		"categories": [ "Website" ]
+	},
+	"landingPage": "/",
+	"preferredVersions": { "php": "8.3", "wp": "7.2" },
+	"features": { "networking": false },
+	"steps": [
+		{ "step": "installTheme", "themeData": { "resource": "url", "url": "{{BASE}}{{THEME_ZIP}}" }, "options": { "activate": true, "targetFolderName": "suscipio" }, "progress": { "caption": "Installing the Suscipio theme" } },
+		{ "step": "installPlugin", "pluginData": { "resource": "url", "url": "{{BASE}}{{PLUGIN_ZIP}}" }, "options": { "activate": true, "targetFolderName": "suscipio-site" }, "progress": { "caption": "Installing the consultation form" } },
+		{ "step": "runPHP", "code": "{{SETUP_PHP}}", "progress": { "caption": "Adding pages and images" } }
+	]
+}

@@ -1,0 +1,4 @@
+/* Editor canvas adjustments: everything visible, nothing animated. */
+.hero__media img { animation: none; }
+.site-header { position: static; }
+.editor-styles-wrapper .section { max-width: none; }

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "suscipio/consultation-form",
+  "title": "Consultation form",
+  "category": "widgets",
+  "icon": "email",
+  "description": "The consultation request form. Choose where requests go under Settings → Consultation Form.",
+  "textdomain": "suscipio-site",
+  "attributes": { "submitLabel": { "type": "string", "default": "Request My Consultation" } },
+  "supports": { "html": false, "multiple": false, "align": false },
+  "editorScript": "suscipio-form-editor",
+  "viewScript": "suscipio-form-view",
+  "style": "suscipio-form"
+}

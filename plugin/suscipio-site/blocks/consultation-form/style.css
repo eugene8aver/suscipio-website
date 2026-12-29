@@ -1,0 +1,72 @@
+.consultation-form {
+	--cf-line: #7b8798;
+	--cf-error: #a3261b;
+	padding: clamp(1.5rem, 3vw, 2.5rem);
+	border-radius: 10px;
+	background: #fff;
+	color: #2a3547;
+	box-shadow: var(--wp--preset--shadow--panel, 0 24px 48px -24px rgba(0, 22, 46, 0.28));
+	scroll-margin-top: 6rem;
+}
+.consultation-form > * { margin-block: 0; }
+.cf-demo { margin-bottom: 1.5rem; padding: 0.75rem 1rem; border-radius: 6px; background: #fbf3da; color: #0b1f3a; font-size: 0.9375rem; line-height: 1.45; }
+.cf-live:focus, .cf-success:focus { outline: none; }
+.cf-status { margin-bottom: 1.5rem; padding: 0.75rem 1rem; border-radius: 6px; background: #fbeceb; color: var(--cf-error); font-weight: 600; }
+.cf-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.cf-wide { grid-column: 1 / -1; }
+.cf-field label { display: block; margin-bottom: 0.4375rem; color: #0b1f3a; font-weight: 600; font-size: 1rem; line-height: 1.35; }
+.cf-field :is(input, select, textarea) {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 3.125rem;
+	margin: 0;
+	padding: 0.75rem 0.9375rem;
+	border: 1px solid var(--cf-line);
+	border-radius: 6px;
+	background: #fff;
+	color: #0b1f3a;
+	font: inherit;
+	font-size: 1.0625rem;
+	line-height: 1.4;
+	transition: border-color 160ms linear, box-shadow 160ms linear;
+	scroll-margin-top: 12rem;
+}
+.cf-field textarea { min-height: 8.75rem; resize: vertical; }
+.cf-field ::placeholder { color: #6b7686; opacity: 1; }
+.cf-field :is(input, select, textarea):hover { border-color: #0b1f3a; }
+.cf-field :is(input, select, textarea):focus-visible { border-color: #0b7a55; border-radius: 6px; outline: 3px solid transparent; outline-offset: 0; box-shadow: 0 0 0 3px rgba(11, 122, 85, 0.32); }
+.cf-field [aria-invalid="true"][aria-invalid] { border-color: var(--cf-error); box-shadow: inset 0 0 0 1px var(--cf-error); }
+.cf-field [aria-invalid="true"][aria-invalid]:focus-visible { box-shadow: 0 0 0 3px rgba(163, 38, 27, 0.35); }
+.cf-select { position: relative; display: block; }
+.cf-select select { padding-right: 2.75rem; -webkit-appearance: none; appearance: none; }
+.cf-select::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	right: 1.125rem;
+	width: 0.5rem;
+	height: 0.5rem;
+	margin-top: -0.4375rem;
+	border: solid #0b1f3a;
+	border-width: 0 2px 2px 0;
+	transform: rotate(45deg);
+	pointer-events: none;
+}
+.cf-select .is-chosen { animation: cf-chosen 1.8s ease-out; }
+@keyframes cf-chosen { 0%, 40% { background-color: #e8f2ed; } }
+.cf-error { margin: 0.4375rem 0 0; color: var(--cf-error); font-size: 0.9375rem; font-weight: 500; line-height: 1.4; }
+.cf-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cf-submit.cf-submit { display: block; width: 100%; margin-top: 1.5rem; padding: 1.0625rem 1.5rem; border: 0; font-family: inherit; font-size: 1.125rem; font-weight: 600; cursor: pointer; transition: background-color 160ms linear; }
+.cf-submit.is-busy { cursor: progress; }
+.cf-submit.is-busy .cf-submit__label::after { content: ""; display: inline-block; width: 0.875em; height: 0.875em; margin-left: 0.625em; border: 2px solid rgba(255, 255, 255, 0.4); border-top-color: #fff; border-radius: 50%; vertical-align: -0.09em; animation: cf-spin 800ms linear infinite; }
+@keyframes cf-spin { to { transform: rotate(1turn); } }
+.cf-privacy { margin: 1rem 0 0; color: #5b6778; font-size: 0.9375rem; line-height: 1.5; text-align: center; text-wrap: balance; }
+.cf-privacy a { color: #0b1f3a; text-underline-offset: 0.2em; }
+.cf-form[hidden], .cf-success[hidden], .cf-error[hidden] { display: none; }
+.cf-success { padding-block: 1.5rem; }
+.cf-success::before { content: ""; display: block; width: 1.375rem; height: 1.375rem; margin-bottom: 1.25rem; border-radius: 50%; background: #e3c25a; }
+.cf-success__title { margin: 0; font-size: 1.875rem; }
+.cf-success__body { max-width: 34em; margin: 0.75rem 0 1.25rem; }
+.cf-again { padding: 0.625rem 0; border: 0; background: none; color: #0b7a55; font: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; cursor: pointer; }
+@media (max-width: 520px) { .cf-fields { grid-template-columns: minmax(0, 1fr); } }
